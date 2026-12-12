@@ -26,7 +26,7 @@
 
 .ticket-header { position: sticky; top: 0; z-index: 100; background: var(--ticket-paper); }
 .ticket-header-inner { position: relative; display: flex; min-height: 68px; align-items: center; gap: clamp(0.15rem, 1.5vw, 1.5rem); border-bottom: 1px solid var(--ticket-line); }
-.ticket-brand { display: grid; min-height: 44px; align-items: center; }
+.ticket-brand { display: grid; min-height: 44px; min-width: 0; align-items: center; grid-template-columns: minmax(0, 1fr); }
 .ticket-brand img { width: clamp(5.7rem, 14vw, 10rem); height: auto; }
 .ticket-header-note { display: none; }
 .ticket-nav, .ticket-languages { display: flex; align-items: center; }
@@ -35,7 +35,9 @@
 .ticket-nav a { display: grid; min-height: 44px; align-items: center; font-weight: 650; }
 .ticket-nav a:hover, .ticket-private a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .ticket-languages { margin-inline-start: auto; }
-.ticket-languages a, .ticket-mobile-nav summary { display: grid; min-width: 44px; min-height: 44px; place-items: center; }
+.ticket-languages a, .ticket-header-phone, .ticket-mobile-nav summary { display: grid; min-width: 44px; min-height: 44px; place-items: center; }
+.ticket-header-phone:hover { background: var(--ticket-surface); }
+.ticket-header-phone:focus-visible { outline-offset: -2px; }
 .ticket-languages a { font: 700 0.84rem/1 var(--mono); border-bottom: 2px solid transparent; }
 .ticket-languages [aria-current="page"] { border-color: var(--ticket-gold-ink); }
 .ticket-mobile-nav summary { list-style: none; }
@@ -103,6 +105,10 @@
 .ticket-button svg { flex: 0 0 auto; }
 .ticket-button:hover, .ticket-page .lead-form .button-accent:hover { background: var(--ticket-gold-hover); transform: none; }
 .ticket-header-cta { display: none; }
+
+@media (max-width: 24rem) {
+  .ticket-header-inner { gap: 0.125rem; }
+}
 .ticket-extra { margin-inline: clamp(0.65rem, 1.6vw, 1.55rem); border-top: 1px solid var(--ticket-line); }
 .ticket-extra summary { min-height: 44px; align-content: center; color: var(--ticket-muted); font-size: 0.85rem; font-weight: 650; }
 .ticket-operation-fields { display: grid; gap: 0.6rem 1.15rem; align-items: center; padding: 0.4rem 0 0.95rem; }
@@ -199,7 +205,6 @@
   .ticket-header-cta { display: flex; min-height: 44px; }
   .ticket-page:not(:lang(ka)) :is(.ticket-nav a, .ticket-header-cta) { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: 0.095em; text-transform: uppercase; }
   .ticket-header-note { display: block; max-width: 18ch; padding-left: 1rem; border-left: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.76rem; letter-spacing: 0.055em; }
-  .ticket-header-note a { display: flex; min-height: 44px; align-items: center; color: var(--ticket-ink); font-weight: 700; letter-spacing: 0; white-space: nowrap; text-decoration: underline; text-underline-offset: 0.25em; }
   .ticket-spec { display: block; width: fit-content; max-width: 40ch; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.81rem; }
   .ticket-intro { align-self: start; padding-inline-end: clamp(1rem, 2.5vw, 2rem); }
   .ticket-intro h1 em { max-width: none; font-size: 0.8em; }

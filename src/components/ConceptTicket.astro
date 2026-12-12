@@ -40,10 +40,7 @@ const lead = {
   <header class="ticket-header">
     <div class="ticket-shell ticket-header-inner">
       <a class="ticket-brand" href={pagePaths[locale]}><img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" /></a>
-      <div class="ticket-header-note">
-        <span>{site.hero.eyebrow}</span>
-        <a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
-      </div>
+      <span class="ticket-header-note">{site.hero.eyebrow}</span>
       <nav class="ticket-nav" aria-label={copy.navigation}>
         {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
       </nav>
@@ -54,6 +51,11 @@ const lead = {
           </a>
         ))}
       </nav>
+      <a class="ticket-header-phone" href={`tel:${businessPhone.e164}`} aria-label={`${copy.call}: ${businessPhone.display}`}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 3.5h2.7l1.5 4-2.2 1.8a13.6 13.6 0 0 0 6.2 6.2l1.8-2.2 4 1.5v2.7a2.8 2.8 0 0 1-3.1 2.8A16 16 0 0 1 3.7 6.6a2.8 2.8 0 0 1 2.8-3.1Z" />
+        </svg>
+      </a>
       <a class="ticket-button ticket-header-cta" href="#calculator">{site.nav.cta}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>
       <details class="ticket-mobile-nav" data-ticket-menu>
         <summary aria-label={copy.menu}>
@@ -62,7 +64,6 @@ const lead = {
         <nav aria-label={copy.navigation}>
           {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
           <a href="#calculator">{site.hero.primaryCta}</a>
-          <a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
         </nav>
       </details>
     </div>
