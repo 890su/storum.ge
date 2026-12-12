@@ -1,4 +1,4 @@
-import { calculateStorage, type CalculationInput } from "../../src/lib/pricing";
+import { calculateStorage, maxEstimateMonths, type CalculationInput } from "../../src/lib/pricing";
 
 interface Env {
   TELEGRAM_BOT_TOKEN?: string;
@@ -48,12 +48,12 @@ function readQuote(value: unknown): CalculationInput | null {
   try {
     const quote = JSON.parse(value) as Partial<CalculationInput> | null;
     if (!quote) return null;
-    const { pallets, days, inbound, outbound, stretchPallets, boxes } = quote;
+    const { pallets, months, inbound, outbound, stretchPallets, boxes } = quote;
     const integer = (n: unknown, min: number, max: number): n is number =>
       typeof n === "number" && Number.isInteger(n) && n >= min && n <= max;
-    if (!integer(pallets, 1, 999) || !integer(days, 1, 365) || !integer(stretchPallets, 0, pallets)
+    if (!integer(pallets, 1, 999) || !integer(months, 1, maxEstimateMonths) || !integer(stretchPallets, 0, pallets)
       || !integer(boxes, 0, 99999) || typeof inbound !== "boolean" || typeof outbound !== "boolean") return null;
-    return { pallets, days, inbound, outbound, stretchPallets, boxes };
+    return { pallets, months, inbound, outbound, stretchPallets, boxes };
   } catch {
     return null;
   }
@@ -130,7 +130,7 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
     `<b>Contact:</b> ${escapeHtml(contact)}`,
     `<b>Cargo:</b> ${escapeHtml(product)}`,
     `<b>Pallets:</b> ${pallets}`,
-    quote ? `<b>Storage days:</b> ${quote.days}` : "",
+    quote ? `<b>Storage months:</b> ${quote.months}` : "",
     quote ? `<b>Handling:</b> receiving ${quote.inbound ? "yes" : "no"} · dispatch ${quote.outbound ? "yes" : "no"}` : "",
     quote?.stretchPallets ? `<b>Stretch wrapping:</b> ${quote.stretchPallets} pallets` : "",
     quote?.boxes ? `<b>Box picking:</b> ${quote.boxes} boxes` : "",

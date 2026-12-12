@@ -199,6 +199,7 @@
   .ticket-header-cta { display: flex; min-height: 44px; }
   .ticket-page:not(:lang(ka)) :is(.ticket-nav a, .ticket-header-cta) { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: 0.095em; text-transform: uppercase; }
   .ticket-header-note { display: block; max-width: 18ch; padding-left: 1rem; border-left: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.76rem; letter-spacing: 0.055em; }
+  .ticket-header-note a { display: flex; min-height: 44px; align-items: center; color: var(--ticket-ink); font-weight: 700; letter-spacing: 0; white-space: nowrap; text-decoration: underline; text-underline-offset: 0.25em; }
   .ticket-spec { display: block; width: fit-content; max-width: 40ch; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.81rem; }
   .ticket-intro { align-self: start; padding-inline-end: clamp(1rem, 2.5vw, 2rem); }
   .ticket-intro h1 em { max-width: none; font-size: 0.8em; }

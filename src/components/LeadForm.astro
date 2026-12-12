@@ -1,6 +1,8 @@
 ---
 import type { SiteContent } from "../content/site";
 import type { Locale } from "../lib/locales";
+import { businessPhone } from "../lib/contact";
+import { calculateStorage, defaultCalculation } from "../lib/pricing";
 
 interface Props {
   content: SiteContent["lead"];
@@ -28,6 +30,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       {!quote && <p class="eyebrow eyebrow-light">{content.eyebrow}</p>}
       <h2 id="lead-title">{content.title}</h2>
       <p>{content.text}</p>
+      <a class="text-link" href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
       {!quote && <div class="lead-marker" aria-hidden="true">
         <span>STORUM</span>
         <span>BATUMI</span>
@@ -37,7 +40,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
     <form class="lead-form" method={quote ? "post" : undefined} action={quote ? "/api/lead" : undefined} data-lead-form novalidate>
       <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="estimate" id="lead-estimate" value={quote?.estimate.toFixed(2) ?? "168.70"} />
+      <input type="hidden" name="estimate" id="lead-estimate" value={(quote?.estimate ?? calculateStorage(defaultCalculation)).toFixed(2)} />
       {quote && <>
         <input type="hidden" id="lead-pallets" name="pallets" value={quote.pallets} />
         <input type="hidden" name="quote" value={quote.payload} data-lead-quote />

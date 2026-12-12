@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PalletCalculator from "./PalletCalculator.astro";
 import LeadForm from "./LeadForm.astro";
-import { content } from "../content/site";
+import { content, palletSize } from "../content/site";
+import { prices } from "../lib/pricing";
 
 const t = content.ru;
 ---
@@ -33,9 +34,9 @@ const t = content.ru;
         <div class="space-card" aria-label="Стоимость одного паллето-места">
           <div class="space-card-head"><span>ВАШЕ МЕСТО</span><span>BATUMI · SLOT 01</span></div>
           <div class="slot-grid" aria-hidden="true">
-            {Array.from({length:24}).map((_, index) => <i class={index === 14 ? "active" : ""}>{index === 14 ? <b><strong>0,86</strong><small>GEL/сут.</small></b> : ""}</i>)}
+            {Array.from({length:24}).map((_, index) => <i class={index === 14 ? "active" : ""}>{index === 14 ? <b><strong>{prices.storagePerMonth}</strong><small>GEL/мес.</small></b> : ""}</i>)}
           </div>
-          <div class="space-price"><div><strong>0,86</strong><small>GEL / сутки</small></div><span>европаллета<br />0,8 × 1,2 м<br />до 1,4 м</span></div>
+          <div class="space-price"><div><strong>{prices.storagePerMonth}</strong><small>GEL / месяц</small></div><span>европаллета<br />{palletSize} см</span></div>
           <a href="#calculator">Рассчитать несколько паллет <span>→</span></a>
         </div>
       </section>

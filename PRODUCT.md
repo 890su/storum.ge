@@ -18,7 +18,7 @@ The current primary conversion is inferred from the implemented funnel as “req
 
 ## Positioning
 
-Customers pay for occupied pallet spaces by the day and add only the warehouse operations they need, instead of committing to a full warehouse lease.
+Customers pay for occupied pallet spaces by the month and add only the warehouse operations they need, instead of committing to a full warehouse lease.
 
 ## Operating Context
 

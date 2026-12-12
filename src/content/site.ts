@@ -1,4 +1,8 @@
 import type { Locale } from "../lib/locales";
+import { palletDimensionsCm, prices } from "../lib/pricing";
+
+const { width, length, height } = palletDimensionsCm;
+export const palletSize = `${width} × ${length} × ${height}`;
 
 type Item = { title: string; text: string };
 type Service = { name: string; detail: string; price: string };
@@ -15,7 +19,7 @@ export type SiteContent = {
     primaryCta: string;
     secondaryCta: string;
     diagramLabel: string;
-    perDay: string;
+    perMonth: string;
     standardPallet: string;
   };
   proofs: string[];
@@ -26,7 +30,7 @@ export type SiteContent = {
     title: string;
     text: string;
     pallets: string;
-    days: string;
+    months: string;
     inbound: string;
     outbound: string;
     stretch: string;
@@ -82,8 +86,8 @@ export const content: Record<Locale, SiteContent> = {
       primaryCta: "ღირებულების გამოთვლა",
       secondaryCta: "საწყობის ნახვა",
       diagramLabel: "თქვენი ადგილი საწყობში",
-      perDay: "დღეში",
-      standardPallet: "ევროპალეტი · მაქს. სიმაღლე 1.4 მ",
+      perMonth: "თვეში",
+      standardPallet: `ევროპალეტი · ${palletSize} სმ`,
     },
     proofs: [
       "მშრალი სივრცე",
@@ -119,7 +123,7 @@ export const content: Record<Locale, SiteContent> = {
       title: "ერთი ადგილი შენახვისა და დამუშავებისთვის",
       text: "საბაზო ტარიფები საჯაროა. არასტანდარტულ ტვირთს წინასწარ ვათანხმებთ.",
       items: [
-        { name: "პალეტური შენახვა", detail: "0.8 × 1.2 მ, სიმაღლე 1.4 მ-მდე", price: "0.86 ₾ / დღე" },
+        { name: "პალეტური შენახვა", detail: `${palletSize} სმ`, price: `${prices.storagePerMonth} ₾ / თვე` },
         { name: "მექანიზებული მიღება ან გაცემა", detail: "ავტოდამტვირთველი ან რიჩტრაკი", price: "3.97 ₾ / პალეტი" },
         { name: "კონსოლიდაცია", detail: "ტვირთის პალეტზე მომზადება", price: "6.62 ₾ / პალეტი" },
         { name: "დახარისხება", detail: "პარტიების, შეკვეთების ან არტიკულების მიხედვით", price: "7.95 ₾ / პალეტი" },
@@ -132,13 +136,13 @@ export const content: Record<Locale, SiteContent> = {
       title: "ნახეთ სავარაუდო ღირებულება",
       text: "შეავსეთ მოცულობა და ვადა. საბოლოო ფასი დადასტურდება ტვირთის მონაცემების შემოწმების შემდეგ.",
       pallets: "პალეტების რაოდენობა",
-      days: "შენახვის დღეები",
+      months: "შენახვის ვადა (თვე)",
       inbound: "მიღება",
       outbound: "გაცემა",
       stretch: "შესაფუთი პალეტები",
       boxes: "შესაკრები ყუთები",
       result: "სავარაუდო ჯამი",
-      note: "გაანგარიშება არ მოიცავს არასტანდარტულ და ინდივიდუალურად შეფასებულ სამუშაოებს.",
+      note: "კალკულატორი ითვლის სრულ თვეებს. სხვა ვადის ან არასტანდარტული ტვირთისთვის მოითხოვეთ ზუსტი გაანგარიშება.",
       cta: "ზუსტი გაანგარიშების მიღება",
     },
     process: {
@@ -161,10 +165,10 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "ხშირი კითხვები",
       title: "რაც უნდა იცოდეთ განთავსებამდე",
       items: [
-        { question: "რა ზომის პალეტს იღებთ?", answer: "საბაზო ტარიფი ვრცელდება 0.8 × 1.2 მ ევროპალეტზე, მაქსიმალური სიმაღლით 1.4 მ. სხვა ზომები წინასწარ თანხმდება." },
+        { question: "რა ზომის პალეტს იღებთ?", answer: `სტანდარტული ზომაა ${palletSize} სმ, ტვირთის ჩათვლით. სხვა ზომები წინასწარ თანხმდება.` },
         { question: "შეიძლება რამდენიმე პალეტის შენახვა?", answer: "დიახ. მომსახურება განკუთვნილია მცირე და მზარდი პარტიებისთვისაც. საბოლოო პირობები დამოკიდებულია ხელმისაწვდომ ადგილსა და ტვირთზე." },
         { question: "რომელ საქონელს არ იღებთ?", answer: "საშიში, აალებადი, აკრძალული, მალფუჭებადი და სპეციალურ ტემპერატურას საჭირო საქონელი მიიღება მხოლოდ ცალკე დადასტურების შემთხვევაში ან საერთოდ არ მიიღება." },
-        { question: "როგორ ითვლება ფასი?", answer: "შენახვა ითვლება პალეტ-ადგილისა და დღეების მიხედვით. მიღება, გაცემა, დახარისხება, შეფუთვა და კომპლექტაცია ცალკე ემატება." },
+        { question: "როგორ ითვლება ფასი?", answer: "შენახვის ღირებულება ითვლება პალეტ-ადგილებისა და თვეების მიხედვით. მიღება, გაცემა, დახარისხება, შეფუთვა და კომპლექტაცია ცალკე ემატება." },
         { question: "შეიძლება საწყობის ნახვა?", answer: "დიახ. ფორმაში მიუთითეთ, რომ გსურთ დათვალიერება, და ვიზიტის დროს წინასწარ შევათანხმებთ." },
       ],
     },
@@ -207,8 +211,8 @@ export const content: Record<Locale, SiteContent> = {
       primaryCta: "Calculate the cost",
       secondaryCta: "Arrange a warehouse visit",
       diagramLabel: "Your space in the warehouse",
-      perDay: "per day",
-      standardPallet: "Euro pallet · max. height 1.4 m",
+      perMonth: "per month",
+      standardPallet: `Euro pallet · ${palletSize} cm`,
     },
     proofs: ["Dry premises", "Security and CCTV", "Truck access", "Transparent rates"],
     audience: {
@@ -227,7 +231,7 @@ export const content: Record<Locale, SiteContent> = {
       title: "Storage and handling in one place",
       text: "Core rates are public. Non-standard cargo is confirmed before arrival.",
       items: [
-        { name: "Pallet storage", detail: "0.8 × 1.2 m, height up to 1.4 m", price: "0.86 GEL / day" },
+        { name: "Pallet storage", detail: `${palletSize} cm`, price: `${prices.storagePerMonth} GEL / month` },
         { name: "Mechanical receiving or dispatch", detail: "Forklift or reach truck", price: "3.97 GEL / pallet" },
         { name: "Consolidation", detail: "Preparing goods on a pallet", price: "6.62 GEL / pallet" },
         { name: "Sorting", detail: "By batch, order or SKU", price: "7.95 GEL / pallet" },
@@ -240,13 +244,13 @@ export const content: Record<Locale, SiteContent> = {
       title: "See an indicative cost",
       text: "Enter the volume and storage period. We confirm the final price after checking the cargo details.",
       pallets: "Number of pallets",
-      days: "Storage days",
+      months: "Storage months",
       inbound: "Receiving",
       outbound: "Dispatch",
       stretch: "Pallets to wrap",
       boxes: "Boxes to pick",
       result: "Estimated total",
-      note: "The estimate excludes non-standard cargo and individually quoted work.",
+      note: "The calculator estimates whole months. Request a quote for a different storage period or non-standard cargo.",
       cta: "Get an exact quote",
     },
     process: {
@@ -269,10 +273,10 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "FAQ",
       title: "What to know before arrival",
       items: [
-        { question: "What pallet size do you accept?", answer: "The standard rate covers a 0.8 × 1.2 m Euro pallet up to 1.4 m high. Other dimensions require prior confirmation." },
+        { question: "What pallet size do you accept?", answer: `The standard space fits a loaded pallet up to ${palletSize} cm. Other dimensions require prior confirmation.` },
         { question: "Can I store only a few pallets?", answer: "Yes. The service is designed for small and growing shipments too. Final availability depends on the cargo and free capacity." },
         { question: "Which goods are not accepted?", answer: "Dangerous, flammable, prohibited, perishable and temperature-controlled goods are not accepted without specific prior approval." },
-        { question: "How is the price calculated?", answer: "Storage is based on pallet spaces and days. Receiving, dispatch, sorting, wrapping and picking are added as required." },
+        { question: "How is the price calculated?", answer: "Storage is priced by pallet space and month. Receiving, dispatch, sorting, wrapping and picking are added as required." },
         { question: "Can I visit the warehouse?", answer: "Yes. Mention the visit in the form and we will agree a suitable time in advance." },
       ],
     },
@@ -311,8 +315,8 @@ export const content: Record<Locale, SiteContent> = {
       primaryCta: "Рассчитать стоимость",
       secondaryCta: "Записаться на осмотр",
       diagramLabel: "Ваше место на складе",
-      perDay: "в сутки",
-      standardPallet: "Европаллета · высота до 1,4 м",
+      perMonth: "в месяц",
+      standardPallet: `Европаллета · ${palletSize} см`,
     },
     proofs: ["Сухое помещение", "Охрана и видеонаблюдение", "Грузовой подъезд", "Прозрачные тарифы"],
     audience: {
@@ -331,7 +335,7 @@ export const content: Record<Locale, SiteContent> = {
       title: "Хранение и обработка в одном месте",
       text: "Базовые тарифы открыты. Нестандартный груз согласуем до прибытия.",
       items: [
-        { name: "Паллетное хранение", detail: "0,8 × 1,2 м, высота до 1,4 м", price: "0,86 GEL / сутки" },
+        { name: "Паллетное хранение", detail: `${palletSize} см`, price: `${prices.storagePerMonth} GEL / месяц` },
         { name: "Механизированная приемка или отгрузка", detail: "Погрузчик или ричтрак", price: "3,97 GEL / паллета" },
         { name: "Консолидация", detail: "Подготовка товара на паллете", price: "6,62 GEL / паллета" },
         { name: "Сортировка", detail: "По партиям, заказам или артикулам", price: "7,95 GEL / паллета" },
@@ -344,13 +348,13 @@ export const content: Record<Locale, SiteContent> = {
       title: "Узнайте ориентировочную стоимость",
       text: "Укажите объем и срок. Окончательную цену подтвердим после проверки характеристик груза.",
       pallets: "Количество паллет",
-      days: "Дней хранения",
+      months: "Месяцев хранения",
       inbound: "Приемка",
       outbound: "Отгрузка",
       stretch: "Паллет для обмотки",
       boxes: "Коробов для отбора",
       result: "Ориентировочная сумма",
-      note: "Расчет не включает нестандартные грузы и работы с индивидуальной оценкой.",
+      note: "Калькулятор считает полные месяцы. На другой срок или для нестандартного груза запросите точный расчёт.",
       cta: "Получить точный расчет",
     },
     process: {
@@ -373,10 +377,10 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "Частые вопросы",
       title: "Что важно знать до размещения",
       items: [
-        { question: "Паллеты какого размера вы принимаете?", answer: "Базовый тариф действует для европаллеты 0,8 × 1,2 м высотой до 1,4 м. Другие размеры необходимо согласовать заранее." },
+        { question: "Паллеты какого размера вы принимаете?", answer: `Стандартный размер паллеты с грузом — ${palletSize} см. Другие размеры нужно согласовать заранее.` },
         { question: "Можно хранить всего несколько паллет?", answer: "Да. Сервис рассчитан в том числе на небольшие и растущие партии. Возможность зависит от свободного места и характеристик груза." },
         { question: "Какие товары вы не принимаете?", answer: "Опасные, легковоспламеняющиеся, запрещенные, скоропортящиеся и температурные товары не принимаются без отдельного предварительного согласования." },
-        { question: "Как рассчитывается цена?", answer: "Хранение считается по паллето-местам и дням. Приемка, отгрузка, сортировка, упаковка и комплектация добавляются по необходимости." },
+        { question: "Как рассчитывается цена?", answer: "Хранение оплачивается по паллето-местам и месяцам. Приёмка, отгрузка, сортировка, упаковка и комплектация добавляются по необходимости." },
         { question: "Можно посмотреть склад?", answer: "Да. Укажите это в форме, и мы заранее согласуем подходящее время визита." },
       ],
     },

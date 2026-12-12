@@ -4,6 +4,8 @@ import "@fontsource-variable/noto-sans-georgian/wght.css";
 import "@fontsource-variable/roboto-condensed/wght.css";
 import "../styles/global.css";
 import { canonicalFor, locales, type Locale } from "../lib/locales";
+import { businessPhone } from "../lib/contact";
+import { prices } from "../lib/pricing";
 
 interface Props {
   locale: Locale;
@@ -21,6 +23,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Storum",
+  telephone: businessPhone.e164,
   url: "https://storum.ge/",
   description,
   areaServed: {
@@ -30,8 +33,14 @@ const structuredData = {
   makesOffer: {
     "@type": "Offer",
     priceCurrency: "GEL",
-    price: "0.86",
-    unitCode: "DAY",
+    price: prices.storagePerMonth,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: prices.storagePerMonth,
+      priceCurrency: "GEL",
+      unitCode: "MON",
+      unitText: "per pallet space per month",
+    },
     itemOffered: {
       "@type": "Service",
       name: "Pallet storage in Batumi",

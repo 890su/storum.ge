@@ -1,13 +1,16 @@
 export const prices = {
-  storagePerDay: 0.86,
+  storagePerMonth: 53,
   mechanicalHandling: 3.97,
   stretchWrap: 2.32,
   boxPicking: 0.26,
 } as const;
 
+export const palletDimensionsCm = { width: 80, length: 120, height: 130 } as const;
+export const maxEstimateMonths = 12;
+
 export type CalculationInput = {
   pallets: number;
-  days: number;
+  months: number;
   inbound: boolean;
   outbound: boolean;
   stretchPallets: number;
@@ -15,11 +18,11 @@ export type CalculationInput = {
 };
 
 export const defaultCalculation: CalculationInput = {
-  pallets: 5, days: 30, inbound: true, outbound: true, stretchPallets: 0, boxes: 0,
+  pallets: 5, months: 1, inbound: true, outbound: true, stretchPallets: 0, boxes: 0,
 };
 
 export function calculateStorage(input: CalculationInput): number {
-  const storage = input.pallets * input.days * prices.storagePerDay;
+  const storage = input.pallets * input.months * prices.storagePerMonth;
   const handlingCount = Number(input.inbound) + Number(input.outbound);
   const handling = input.pallets * handlingCount * prices.mechanicalHandling;
   const stretch = input.stretchPallets * prices.stretchWrap;

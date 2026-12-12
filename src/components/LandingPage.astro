@@ -4,6 +4,7 @@ import PalletCalculator from "./PalletCalculator.astro";
 import LeadForm from "./LeadForm.astro";
 import { content } from "../content/site";
 import type { Locale } from "../lib/locales";
+import { prices } from "../lib/pricing";
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -12,8 +13,8 @@ const t = content[locale];
 const menuLabel = { ka: "მენიუ", en: "Menu", ru: "Меню" }[locale];
 const navigationLabel = { ka: "ძირითადი ნავიგაცია", en: "Main navigation", ru: "Основная навигация" }[locale];
 const languageLabel = { ka: "ენა", en: "Language", ru: "Язык" }[locale];
-const slotPrice = locale === "en" ? "0.86" : "0,86";
-const slotPriceUnit = { ka: "GEL/დღე", en: "GEL/day", ru: "GEL/сут." }[locale];
+const slotPrice = prices.storagePerMonth;
+const slotPriceUnit = { ka: "GEL/თვე", en: "GEL/mo.", ru: "GEL/мес." }[locale];
 ---
 
 <BaseLayout locale={locale} title={t.meta.title} description={t.meta.description} indexable={false}>
@@ -73,7 +74,7 @@ const slotPriceUnit = { ka: "GEL/დღე", en: "GEL/day", ru: "GEL/сут." }[
           </div>
           <div class="pallet-price">
             <span class="price-number">{slotPrice}</span>
-            <span class="price-unit">GEL<br />{t.hero.perDay}</span>
+            <span class="price-unit">GEL<br />{t.hero.perMonth}</span>
           </div>
           <p>{t.hero.standardPallet}</p>
         </div>

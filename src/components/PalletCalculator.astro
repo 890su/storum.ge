@@ -1,6 +1,7 @@
 ---
 import type { SiteContent } from "../content/site";
 import type { Locale } from "../lib/locales";
+import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths } from "../lib/pricing";
 
 interface Props {
   content: SiteContent["calculator"];
@@ -17,7 +18,7 @@ const { content, locale } = Astro.props;
       <h2 id="calculator-title">{content.title}</h2>
       <p>{content.text}</p>
       <div class="formula" aria-hidden="true">
-        <span>PALLETS × DAYS</span>
+        <span>PALLETS × MONTHS</span>
         <span>+</span>
         <span>OPERATIONS</span>
       </div>
@@ -27,11 +28,11 @@ const { content, locale } = Astro.props;
       <div class="calculator-fields">
         <label class="field">
           <span>{content.pallets}</span>
-          <input name="pallets" type="number" min="1" max="999" value="5" inputmode="numeric" />
+          <input name="pallets" type="number" min="1" max="999" required value={defaultCalculation.pallets} inputmode="numeric" />
         </label>
         <label class="field">
-          <span>{content.days}</span>
-          <input name="days" type="number" min="1" max="365" value="30" inputmode="numeric" />
+          <span>{content.months}</span>
+          <input name="months" type="number" min="1" max={maxEstimateMonths} required value={defaultCalculation.months} inputmode="numeric" />
         </label>
       </div>
 
@@ -53,7 +54,7 @@ const { content, locale } = Astro.props;
 
       <div class="calculator-result" aria-live="polite">
         <span>{content.result}</span>
-        <strong><output name="total">168.70</output> <small>GEL</small></strong>
+        <strong><output name="total">{formatGel(calculateStorage(defaultCalculation), locale)}</output> <small>GEL</small></strong>
       </div>
       <p class="calculator-note">{content.note}</p>
       <a class="button button-dark button-block" href="#lead" data-quote-cta>{content.cta}</a>
@@ -62,32 +63,27 @@ const { content, locale } = Astro.props;
 </section>
 
 <script>
-  const PRICE = { storage: 0.86, handling: 3.97, stretch: 2.32, box: 0.26 };
+  import { calculateStorage, formatGel } from "../lib/pricing";
 
   document.querySelectorAll<HTMLFormElement>("[data-calculator]").forEach((form) => {
-    const readNumber = (name: string) => {
-      const input = form.elements.namedItem(name) as HTMLInputElement;
-      return Math.max(0, Number(input.value) || 0);
-    };
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const number = (name: string) => field(name).valueAsNumber || 0;
 
     const update = () => {
-      const pallets = Math.max(1, readNumber("pallets"));
-      const days = Math.max(1, readNumber("days"));
-      const inbound = (form.elements.namedItem("inbound") as HTMLInputElement).checked;
-      const outbound = (form.elements.namedItem("outbound") as HTMLInputElement).checked;
-      const stretch = readNumber("stretch");
-      const boxes = readNumber("boxes");
-      const handlingCount = Number(inbound) + Number(outbound);
-      const total = pallets * days * PRICE.storage
-        + pallets * handlingCount * PRICE.handling
-        + stretch * PRICE.stretch
-        + boxes * PRICE.box;
-      const locale = form.dataset.locale === "ru" ? "ru-RU" : form.dataset.locale === "ka" ? "ka-GE" : "en-US";
       const output = form.elements.namedItem("total") as HTMLOutputElement;
-      output.value = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total);
-
-      const leadPallets = document.querySelector<HTMLInputElement>("#lead-pallets");
       const estimate = document.querySelector<HTMLInputElement>("#lead-estimate");
+      if (!form.checkValidity()) {
+        output.value = "—";
+        if (estimate) estimate.value = "";
+        return;
+      }
+      const pallets = number("pallets");
+      const total = calculateStorage({
+        pallets, months: number("months"), inbound: field("inbound").checked,
+        outbound: field("outbound").checked, stretchPallets: number("stretch"), boxes: number("boxes"),
+      });
+      output.value = formatGel(total, form.dataset.locale ?? "ka");
+      const leadPallets = document.querySelector<HTMLInputElement>("#lead-pallets");
       if (leadPallets) leadPallets.value = String(pallets);
       if (estimate) estimate.value = total.toFixed(2);
     };

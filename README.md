@@ -31,6 +31,8 @@ Cross-section comparison routes:
 
 Design-numbered routes are excluded from indexing. The estimate on the main design is calculated in the browser; the Pages Function recalculates it from the submitted parameters. Astro's local preview does not run Pages Functions.
 
+The current storage rate and loaded pallet dimensions come from the owner’s update of 2026-12-12 and supersede the corresponding daily rate and height in the original tariff document. Other operation rates are unchanged.
+
 ## Cloudflare Pages
 
 - Build command: `npm run build`
@@ -51,5 +53,5 @@ Configure `PUBLIC_TURNSTILE_SITE_KEY` as a build variable. The form can be visua
 1. Rotate and remove the plaintext password currently stored in `domain.md`.
 2. Have a native Georgian editor review `src/content/site.ts` and, if using design 4, `src/content/ticket.ts`.
 3. Confirm VAT, minimum invoice, accepted cargo, maximum pallet weight, access hours and liability terms.
-4. Add the real warehouse address and contact channels.
+4. Add the real warehouse address once confirmed.
 5. Send a real production lead and verify Telegram delivery.

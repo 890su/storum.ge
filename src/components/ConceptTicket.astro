@@ -4,7 +4,8 @@ import LeadForm from "./LeadForm.astro";
 import { content } from "../content/site";
 import { ticketCopy, ticketPaths } from "../content/ticket";
 import { localePaths, locales, type Locale } from "../lib/locales";
-import { calculateStorage, defaultCalculation, formatGel, prices } from "../lib/pricing";
+import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
+import { businessPhone } from "../lib/contact";
 import "@fontsource-variable/roboto-condensed/wght-italic.css";
 import "../styles/ticket.css";
 
@@ -15,12 +16,12 @@ const site = content[locale];
 const copy = ticketCopy[locale];
 const initial = defaultCalculation;
 const total = calculateStorage(initial);
-const initialStorage = initial.pallets * initial.days * prices.storagePerDay;
+const initialStorage = initial.pallets * initial.months * prices.storagePerMonth;
 const gel = (amount: number) => `${formatGel(amount, locale)} GEL`;
 const dimension = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${copy.meter}`;
 const quantityFields = [
   { name: "pallets", label: site.calculator.pallets, max: 999, icon: "pallet" },
-  { name: "days", label: site.calculator.days, max: 365, icon: "calendar" },
+  { name: "months", label: site.calculator.months, max: maxEstimateMonths, icon: "calendar" },
 ] as const;
 const distinctLinks = [
   { href: "#services", label: site.nav.pricing },
@@ -30,7 +31,7 @@ const distinctLinks = [
 const privacyPath = locale === "ka" ? "/privacy/" : `/${locale}/privacy/`;
 const lead = {
   estimate: total, pallets: initial.pallets, payload: JSON.stringify(initial), label: copy.quoteSummary,
-  summary: `${site.calculator.pallets}: ${initial.pallets} · ${site.calculator.days}: ${initial.days} · ${gel(total)}`,
+  summary: `${site.calculator.pallets}: ${initial.pallets} · ${site.calculator.months}: ${initial.months} · ${gel(total)}`,
   edit: copy.edit, more: copy.more, invalid: copy.invalid,
 };
 ---
@@ -39,7 +40,10 @@ const lead = {
   <header class="ticket-header">
     <div class="ticket-shell ticket-header-inner">
       <a class="ticket-brand" href={pagePaths[locale]}><img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" /></a>
-      <span class="ticket-header-note">{site.hero.eyebrow}</span>
+      <div class="ticket-header-note">
+        <span>{site.hero.eyebrow}</span>
+        <a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
+      </div>
       <nav class="ticket-nav" aria-label={copy.navigation}>
         {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
       </nav>
@@ -58,6 +62,7 @@ const lead = {
         <nav aria-label={copy.navigation}>
           {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
           <a href="#calculator">{site.hero.primaryCta}</a>
+          <a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
         </nav>
       </details>
     </div>
@@ -70,7 +75,7 @@ const lead = {
           <h1 id="ticket-title"><span>{copy.title}</span> <em>{copy.subtitle}</em></h1>
           <p class="ticket-offer">{site.hero.text}</p>
           <p class="ticket-rate">
-            <strong>{formatGel(prices.storagePerDay, locale)}</strong>
+            <strong>{prices.storagePerMonth}</strong>
             <span><b>GEL</b>{copy.rateUnit}</span>
           </p>
           <p class="ticket-spec">{copy.dimensions}</p>
@@ -90,8 +95,8 @@ const lead = {
                 <circle cx="740" cy="355" r="4" /><circle cx="740" cy="525" r="4" />
               </g>
             </svg>
-            <span class="ticket-measure ticket-measure-width" aria-hidden="true">{dimension(0.8)}</span>
-            <span class="ticket-measure ticket-measure-height" aria-hidden="true">{dimension(1.4)}</span>
+            <span class="ticket-measure ticket-measure-width" aria-hidden="true">{dimension(palletDimensionsCm.width / 100)}</span>
+            <span class="ticket-measure ticket-measure-height" aria-hidden="true">{dimension(palletDimensionsCm.height / 100)}</span>
           </div>
           <figcaption>{copy.illustrative}</figcaption>
         </figure>
@@ -212,7 +217,7 @@ const lead = {
   <footer class="ticket-footer">
     <div class="ticket-shell">
       <a href={pagePaths[locale]}><img src="/assets/storum_logo_dark.png" alt="Storum" width="515" height="485" loading="lazy" /></a>
-      <p>{site.footer.text}<br />{site.footer.location}</p>
+      <p>{site.footer.text}<br />{site.footer.location}<br /><a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a></p>
       <a href={privacyPath}>{site.footer.privacy}</a>
     </div>
   </footer>
@@ -234,7 +239,7 @@ const lead = {
     const amount = (value: number) => formatGel(value, form.dataset.locale ?? "ka");
     const gel = (value: number) => `${amount(value)} GEL`;
     const label = (name: string) => input(name).labels?.[0]?.textContent?.trim() ?? "";
-    const summaryLabels = { pallets: label("pallets"), days: label("days") };
+    const summaryLabels = { pallets: label("pallets"), months: label("months") };
 
     const update = () => {
       const pallets = input("pallets");
@@ -250,13 +255,13 @@ const lead = {
       }
       const quote = {
         pallets: pallets.valueAsNumber,
-        days: input("days").valueAsNumber,
+        months: input("months").valueAsNumber,
         inbound: input("inbound").checked,
         outbound: input("outbound").checked,
         stretchPallets: stretch.valueAsNumber || 0,
         boxes: input("boxes").valueAsNumber || 0,
       };
-      const storage = quote.pallets * quote.days * prices.storagePerDay;
+      const storage = quote.pallets * quote.months * prices.storagePerMonth;
       const estimate = calculateStorage(quote);
       if (output) output.textContent = amount(estimate);
       if (storageCost) storageCost.textContent = gel(storage);
@@ -264,7 +269,7 @@ const lead = {
       if (quoteField) quoteField.value = JSON.stringify(quote);
       if (estimateField) estimateField.value = estimate.toFixed(2);
       if (palletsField) palletsField.value = String(quote.pallets);
-      if (summary) summary.textContent = `${summaryLabels.pallets}: ${quote.pallets} · ${summaryLabels.days}: ${quote.days} · ${gel(estimate)}`;
+      if (summary) summary.textContent = `${summaryLabels.pallets}: ${quote.pallets} · ${summaryLabels.months}: ${quote.months} · ${gel(estimate)}`;
     };
 
     form.addEventListener("input", update);

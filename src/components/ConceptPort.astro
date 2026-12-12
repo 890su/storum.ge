@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PalletCalculator from "./PalletCalculator.astro";
 import LeadForm from "./LeadForm.astro";
 import { content } from "../content/site";
+import { palletDimensionsCm, prices } from "../lib/pricing";
 import "../styles/port-fonts.css";
 import notoCyrillicUrl from "@fontsource-variable/noto-sans/files/noto-sans-cyrillic-wdth-normal.woff2?url";
 import notoLatinUrl from "@fontsource-variable/noto-sans/files/noto-sans-latin-wdth-normal.woff2?url";
@@ -49,8 +50,8 @@ const portFontPreloads = [notoCyrillicUrl, notoLatinUrl, robotoCyrillicUrl, robo
             <a class="port-link" href="#lead">Посмотреть склад</a>
           </div>
           <div class="port-price-line">
-            <strong>0,86 <small>GEL</small></strong>
-            <span>за европаллету<br />в сутки</span>
+            <strong>{prices.storagePerMonth} <small>GEL</small></strong>
+            <span>за европаллету<br />в месяц</span>
           </div>
         </div>
 
@@ -60,13 +61,13 @@ const portFontPreloads = [notoCyrillicUrl, notoLatinUrl, robotoCyrillicUrl, robo
           <div class="port-slot-grid" aria-hidden="true">
             {Array.from({ length: 24 }).map((_, index) => (
               <i class={index === 14 ? "active" : ""}>
-                {index === 14 ? <b><strong>0,86</strong><small>GEL/сут.</small></b> : ""}
+                {index === 14 ? <b><strong>{prices.storagePerMonth}</strong><small>GEL/мес.</small></b> : ""}
               </i>
             ))}
           </div>
           <div class="cargo-stats">
             <div><strong>0.8 × 1.2</strong><span>стандарт паллеты</span></div>
-            <div><strong>до 1.4 м</strong><span>высота груза</span></div>
+            <div><strong>до {palletDimensionsCm.height} см</strong><span>высота с грузом</span></div>
             <div><strong>24/7</strong><span>видеонаблюдение</span></div>
           </div>
         </div>
