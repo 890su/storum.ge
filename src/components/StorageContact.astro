@@ -1,0 +1,43 @@
+---
+import { businessMessaging, businessPhone } from "../lib/contact";
+import type { Locale } from "../lib/locales";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = {
+  ka: {
+    contact: "საწყობში მოსვლამდე მოგვწერეთ ან დაგვირეკეთ, რომ წინასწარ შევათანხმოთ ტვირთის მიღება.",
+    upgrade: "საწყობში მიმდინარეობს განახლება, რათა მეტი ტვირთის განთავსება შევძლოთ.",
+  },
+  en: {
+    contact: "Please message or call us before coming to the warehouse so we can arrange drop-off.",
+    upgrade: "We’re upgrading the warehouse to increase storage capacity.",
+  },
+  ru: {
+    contact: "Пожалуйста, напишите или позвоните заранее, чтобы согласовать приёмку на складе.",
+    upgrade: "Сейчас модернизируем склад, чтобы увеличить объём хранения.",
+  },
+}[locale];
+---
+
+<div class="storage-contact">
+  <p><strong>{copy.contact}</strong> {copy.upgrade}</p>
+  <ul>
+    <li><a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a></li>
+    <li><a href={businessMessaging.whatsapp}>WhatsApp</a></li>
+    <li><a href={businessMessaging.telegram}>Telegram</a></li>
+  </ul>
+</div>
+
+<style>
+  .storage-contact {
+    margin-block: 1.1rem;
+    padding: 0.9rem 1rem 0.55rem;
+    border: 1px solid var(--ticket-line);
+    background: var(--ticket-surface);
+  }
+  .storage-contact p { max-width: 76ch; }
+  .storage-contact strong { color: var(--ticket-ink); }
+  .storage-contact ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+  .storage-contact a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; text-underline-offset: 0.2em; }
+</style>

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
+import StorageContact from "./StorageContact.astro";
 import { content } from "../content/site";
+import { oversizedStorage, personalStorage } from "../content/storage";
 import { ticketCopy, ticketPaths } from "../content/ticket";
-import { localePaths, locales, type Locale } from "../lib/locales";
+import { localePaths, locales, personalStoragePaths, type Locale } from "../lib/locales";
 import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
 import { businessPhone } from "../lib/contact";
 import "@fontsource-variable/roboto-condensed/wght-italic.css";
@@ -13,6 +15,7 @@ interface Props { locale: Locale; primary?: boolean }
 const { locale, primary = false } = Astro.props;
 const pagePaths = primary ? localePaths : ticketPaths;
 const site = content[locale];
+const oversized = oversizedStorage[locale];
 const copy = ticketCopy[locale];
 const initial = defaultCalculation;
 const total = calculateStorage(initial);
@@ -159,6 +162,8 @@ const lead = {
       </div>
     </section>
 
+    {primary && <div class="ticket-shell"><StorageContact locale={locale} /></div>}
+
     <div class="ticket-content">
       <section class="ticket-shell ticket-section ticket-split ticket-dimensions" aria-labelledby="ticket-dimensions-title">
         <div><h2 id="ticket-dimensions-title">{copy.diagram}</h2><p>{copy.dimensions}</p></div>
@@ -182,6 +187,14 @@ const lead = {
           ))}
         </dl>
       </section>
+
+      {primary && <section class="ticket-shell ticket-section ticket-split" id="oversized-storage" aria-labelledby="oversized-storage-title">
+        <h2 id="oversized-storage-title">{oversized.heading}</h2>
+        <div>
+          <p>{oversized.text}</p>
+          <a class="ticket-button oversized-cta" href="#oversized-lead">{oversized.cta}</a>
+        </div>
+      </section>}
 
       <section class="ticket-shell ticket-section ticket-split" aria-labelledby="ticket-audience-title">
         <div><h2 id="ticket-audience-title">{site.audience.eyebrow}</h2><p>{site.audience.text}</p></div>
@@ -208,11 +221,20 @@ const lead = {
 
       <aside class="ticket-shell ticket-private">
         <div><h2>{site.privateClients.label}</h2><p>{site.privateClients.text}</p></div>
-        <a href="#lead">{site.privateClients.cta}</a>
+        <a href={primary ? personalStoragePaths[locale] : "#lead"}>
+          {primary ? personalStorage[locale].heading : site.privateClients.cta}
+        </a>
       </aside>
     </div>
 
     <LeadForm content={{ ...site.lead, title: copy.exactQuote }} locale={locale} quote={lead} />
+    {primary && <LeadForm content={{
+      ...site.lead,
+      title: oversized.formTitle,
+      text: oversized.formIntro,
+      product: oversized.product,
+      comment: oversized.details,
+    }} locale={locale} sectionId="oversized-lead" inquiry="oversized-storage" />}
   </main>
 
   <footer class="ticket-footer">
@@ -223,6 +245,10 @@ const lead = {
     </div>
   </footer>
 </BaseLayout>
+
+<style>
+  .oversized-cta { width: fit-content; margin-top: 1rem; }
+</style>
 
 <script>
   import { calculateStorage, formatGel, prices } from "../lib/pricing";

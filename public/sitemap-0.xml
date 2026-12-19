@@ -21,4 +21,25 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/"/>
   </url>
+  <url>
+    <loc>https://storum.ge/personal-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/personal-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/personal-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/personal-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/personal-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/personal-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/personal-storage/"/>
+  </url>
 </urlset>

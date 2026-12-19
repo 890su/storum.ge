@@ -15,21 +15,32 @@ interface Props {
   pageClass?: string;
   preloadFonts?: string[];
   skipLabel?: string;
+  alternatePaths?: Record<Locale, string>;
+  serviceName?: string;
 }
 
-const { locale, title, description, indexable = true, pageClass, preloadFonts = [], skipLabel = "Skip to content" } = Astro.props;
-const canonical = canonicalFor(locale);
-const structuredData = {
-  "@context": "https://schema.org",
+const { locale, title, description, indexable = true, pageClass, preloadFonts = [], skipLabel = "Skip to content", alternatePaths, serviceName } = Astro.props;
+const canonical = canonicalFor(locale, alternatePaths);
+const business = {
   "@type": "LocalBusiness",
   name: "Storum",
   telephone: businessPhone.e164,
   url: "https://storum.ge/",
+};
+const areaServed = { "@type": "City", name: "Batumi" };
+const structuredData = serviceName ? {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: serviceName,
+  url: canonical,
   description,
-  areaServed: {
-    "@type": "City",
-    name: "Batumi",
-  },
+  areaServed,
+  provider: business,
+} : {
+  "@context": "https://schema.org",
+  ...business,
+  description,
+  areaServed,
   makesOffer: {
     "@type": "Offer",
     priceCurrency: "GEL",
@@ -61,9 +72,9 @@ const structuredData = {
     {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />)}
     <link rel="canonical" href={canonical} />
     {locales.map((code) => (
-      <link rel="alternate" hreflang={code} href={canonicalFor(code)} />
+      <link rel="alternate" hreflang={code} href={canonicalFor(code, alternatePaths)} />
     ))}
-    <link rel="alternate" hreflang="x-default" href="https://storum.ge/" />
+    <link rel="alternate" hreflang="x-default" href={canonicalFor("ka", alternatePaths)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Storum" />
     <meta property="og:title" content={title} />

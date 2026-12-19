@@ -23,6 +23,7 @@ type LeadPayload = {
   quote?: unknown;
   source?: unknown;
   page?: unknown;
+  service?: unknown;
   consent?: unknown;
   website?: unknown;
   "cf-turnstile-response"?: unknown;
@@ -100,12 +101,15 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
   const page = clean(payload.page, 500);
   const pallets = Math.floor(Number(payload.pallets));
   const consent = payload.consent === "on" || payload.consent === true;
+  const service = payload.service === "oversized-storage" ? "Oversized cargo storage"
+    : payload.service === "personal-storage" ? "Personal belongings storage" : "";
 
-  if (!name || !contact || !product || !Number.isFinite(pallets) || pallets < 1 || pallets > 999 || !consent) {
+  if (!name || !contact || !product || !consent) return json({ ok: false }, 400);
+  if (service ? !comment || payload.quote !== undefined : !Number.isFinite(pallets) || pallets < 1 || pallets > 999) {
     return json({ ok: false }, 400);
   }
   if (payload.quote !== undefined && (!quote || quote.pallets !== pallets)) return json({ ok: false }, 400);
-  const estimate = quote ? calculateStorage(quote).toFixed(2) : clean(payload.estimate, 30);
+  const estimate = service ? "" : quote ? calculateStorage(quote).toFixed(2) : clean(payload.estimate, 30);
 
   if (env.TURNSTILE_SECRET) {
     const token = clean(payload["cf-turnstile-response"], 4096);
@@ -128,8 +132,9 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
     `<b>Name:</b> ${escapeHtml(name)}`,
     company ? `<b>Company:</b> ${escapeHtml(company)}` : "",
     `<b>Contact:</b> ${escapeHtml(contact)}`,
+    service ? `<b>Service:</b> ${service}` : "",
     `<b>Cargo:</b> ${escapeHtml(product)}`,
-    `<b>Pallets:</b> ${pallets}`,
+    service ? "" : `<b>Pallets:</b> ${pallets}`,
     quote ? `<b>Storage months:</b> ${quote.months}` : "",
     quote ? `<b>Handling:</b> receiving ${quote.inbound ? "yes" : "no"} · dispatch ${quote.outbound ? "yes" : "no"}` : "",
     quote?.stretchPallets ? `<b>Stretch wrapping:</b> ${quote.stretchPallets} pallets` : "",

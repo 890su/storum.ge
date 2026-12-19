@@ -7,6 +7,8 @@ import { calculateStorage, defaultCalculation } from "../lib/pricing";
 interface Props {
   content: SiteContent["lead"];
   locale: Locale;
+  sectionId?: string;
+  inquiry?: "oversized-storage" | "personal-storage";
   quote?: {
     estimate: number;
     pallets: number;
@@ -19,28 +21,32 @@ interface Props {
   };
 }
 
-const { content, locale, quote } = Astro.props;
+const { content, locale, quote, sectionId = "lead", inquiry } = Astro.props;
 const privacyPath = locale === "ka" ? "/privacy/" : `/${locale}/privacy/`;
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const titleId = `${sectionId}-title`;
 ---
 
-<section class:list={["lead-section", { "lead-ticket": quote }]} id="lead" aria-labelledby="lead-title" tabindex={quote ? -1 : undefined}>
+<section class:list={["lead-section", { "lead-ticket": quote || inquiry }]} id={sectionId} aria-labelledby={titleId} tabindex={quote || inquiry ? -1 : undefined}>
   <div class="container lead-layout">
     <div class="lead-copy">
-      {!quote && <p class="eyebrow eyebrow-light">{content.eyebrow}</p>}
-      <h2 id="lead-title">{content.title}</h2>
+      {!quote && !inquiry && <p class="eyebrow eyebrow-light">{content.eyebrow}</p>}
+      <h2 id={titleId}>{content.title}</h2>
       <p>{content.text}</p>
       <a class="text-link" href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a>
-      {!quote && <div class="lead-marker" aria-hidden="true">
+      {!quote && !inquiry && <div class="lead-marker" aria-hidden="true">
         <span>STORUM</span>
         <span>BATUMI</span>
         <span>REQUEST / 01</span>
       </div>}
     </div>
 
-    <form class="lead-form" method={quote ? "post" : undefined} action={quote ? "/api/lead" : undefined} data-lead-form novalidate>
+    <form class="lead-form" method="post" action="/api/lead" data-lead-form novalidate
+      data-success={content.success} data-error={content.error} data-required={content.required} data-invalid-quote={quote?.invalid}>
       <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="estimate" id="lead-estimate" value={(quote?.estimate ?? calculateStorage(defaultCalculation)).toFixed(2)} />
+      {inquiry
+        ? <input type="hidden" name="service" value={inquiry} />
+        : <input type="hidden" name="estimate" id="lead-estimate" value={(quote?.estimate ?? calculateStorage(defaultCalculation)).toFixed(2)} />}
       {quote && <>
         <input type="hidden" id="lead-pallets" name="pallets" value={quote.pallets} />
         <input type="hidden" name="quote" value={quote.payload} data-lead-quote />
@@ -61,7 +67,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           <span>{content.name} *</span>
           <input name="name" type="text" required maxlength="80" autocomplete="name" />
         </label>
-        {!quote && <label class="field">
+        {!quote && !inquiry && <label class="field">
           <span>{content.company}</span>
           <input name="company" type="text" maxlength="120" autocomplete="organization" />
         </label>}
@@ -73,13 +79,13 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           <span>{content.product} *</span>
           <input name="product" type="text" required maxlength="160" />
         </label>
-        {!quote && <label class="field">
+        {!quote && !inquiry && <label class="field">
           <span>{content.pallets} *</span>
           <input id="lead-pallets" name="pallets" type="number" required min="1" max="999" value="5" inputmode="numeric" />
         </label>}
         {!quote && <label class="field field-wide">
-          <span>{content.comment}</span>
-          <textarea name="comment" rows="3" maxlength="1000"></textarea>
+          <span>{content.comment}{inquiry && " *"}</span>
+          <textarea name="comment" rows="3" maxlength="1000" required={Boolean(inquiry)}></textarea>
         </label>}
       </div>
       {quote && <details class="lead-optional">
@@ -95,7 +101,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       </details>}
 
       {turnstileKey && (
-        <div class="cf-turnstile" data-sitekey={turnstileKey} data-action="lead" data-theme="light"></div>
+        <div data-lead-turnstile={turnstileKey}></div>
       )}
 
       <label class="consent">
@@ -111,9 +117,32 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   </div>
 </section>
 
-{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  type Turnstile = {
+    render: (container: HTMLElement, options: { sitekey: string; action: string; theme: string; size: string }) => string;
+    reset: (id: string) => void;
+  };
+  const widgets = document.querySelectorAll<HTMLElement>("[data-lead-turnstile]");
+  const widgetIds = new WeakMap<HTMLElement, string>();
+  const getTurnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
+  if (widgets.length) {
+    const loader = document.createElement("script");
+    loader.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    loader.addEventListener("load", () => {
+      const turnstile = getTurnstile();
+      if (!turnstile) return;
+      widgets.forEach((widget) => {
+        widgetIds.set(widget, turnstile.render(widget, {
+          sitekey: widget.dataset.leadTurnstile ?? "",
+          action: "lead",
+          theme: "light",
+          size: widget.clientWidth < 300 ? "compact" : "flexible",
+        }));
+      });
+    });
+    document.head.append(loader);
+  }
 
-<script is:inline define:vars={{ successMessage: content.success, errorMessage: content.error, requiredMessage: content.required, invalidQuote: quote?.invalid ?? "" }}>
   const sourceParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   const params = new URLSearchParams(window.location.search);
   const source = sourceParams
@@ -121,21 +150,22 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     .map((key) => `${key}=${params.get(key)}`)
     .join("&");
 
-  document.querySelectorAll("[data-source]").forEach((input) => {
+  document.querySelectorAll<HTMLInputElement>("[data-source]").forEach((input) => {
     input.value = source || document.referrer || "direct";
   });
 
-  document.querySelectorAll("[data-lead-form]").forEach((formElement) => {
-    const form = formElement;
+  document.querySelectorAll<HTMLFormElement>("[data-lead-form]").forEach((form) => {
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    if (!status || !button) return;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const status = form.querySelector("[data-form-status]");
-      const button = form.querySelector("button[type='submit']");
-      const quote = form.querySelector("[data-lead-quote]");
+      if (button.disabled) return;
+      const quote = form.querySelector<HTMLInputElement>("[data-lead-quote]");
       if (quote && !quote.value) {
-        status.textContent = invalidQuote;
+        status.textContent = form.dataset.invalidQuote ?? "";
         status.dataset.state = "error";
-        const field = document.querySelector("#calculator input:invalid");
+        const field = document.querySelector<HTMLInputElement>("#calculator input:invalid");
         const details = field?.closest("details");
         if (details) details.open = true;
         field?.focus();
@@ -143,13 +173,13 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       }
       if (!form.checkValidity()) {
         form.reportValidity();
-        status.textContent = requiredMessage;
+        status.textContent = form.dataset.required ?? "";
         status.dataset.state = "error";
         return;
       }
 
       button.disabled = true;
-      button.textContent = button.dataset.loading;
+      button.textContent = button.dataset.loading ?? "";
       status.textContent = "";
       status.dataset.state = "";
 
@@ -163,16 +193,20 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
           body: JSON.stringify(data),
         });
         if (!response.ok) throw new Error("Lead request failed");
-        status.textContent = successMessage;
+        status.textContent = form.dataset.success ?? "";
         status.dataset.state = "success";
         form.reset();
+        const sourceField = form.querySelector<HTMLInputElement>("[data-source]");
+        if (sourceField) sourceField.value = source || document.referrer || "direct";
       } catch {
-        status.textContent = errorMessage;
+        status.textContent = form.dataset.error ?? "";
         status.dataset.state = "error";
       } finally {
         button.disabled = false;
-        button.textContent = button.dataset.label;
-        if (window.turnstile) window.turnstile.reset();
+        button.textContent = button.dataset.label ?? "";
+        const widget = form.querySelector<HTMLElement>("[data-lead-turnstile]");
+        const widgetId = widget && widgetIds.get(widget);
+        if (widgetId) getTurnstile()?.reset(widgetId);
       }
     });
   });

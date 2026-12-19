@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LeadForm from "./LeadForm.astro";
+import StorageContact from "./StorageContact.astro";
+import { content } from "../content/site";
+import { personalStorage } from "../content/storage";
+import { ticketCopy } from "../content/ticket";
+import { localePaths, locales, personalStoragePaths, type Locale } from "../lib/locales";
+import "../styles/ticket.css";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = personalStorage[locale];
+const site = content[locale];
+const labels = ticketCopy[locale];
+const lead = {
+  ...site.lead,
+  title: copy.cta,
+  text: copy.formIntro,
+  product: copy.product,
+  comment: copy.details,
+};
+---
+
+<BaseLayout locale={locale} title={copy.title} description={copy.description} pageClass="ticket-page"
+  skipLabel={labels.skip} alternatePaths={personalStoragePaths} serviceName={copy.heading}>
+  <header class="ticket-header personal-header">
+    <div class="ticket-shell ticket-header-inner">
+      <a class="ticket-brand" href={localePaths[locale]}>
+        <img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" />
+      </a>
+      <nav class="ticket-languages" aria-label={labels.languages}>
+        {locales.map((code) => (
+          <a href={personalStoragePaths[code]} lang={code} hreflang={code}
+            aria-label={content[code].localeName} aria-current={code === locale ? "page" : undefined}>
+            {code.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ticket-shell ticket-section personal-intro" aria-labelledby="personal-title">
+      <h1 id="personal-title">{copy.heading}</h1>
+      <p>{copy.intro}</p>
+      <a class="ticket-button" href="#lead">{copy.cta}</a>
+      <StorageContact locale={locale} />
+    </section>
+
+    <section class="ticket-shell ticket-section ticket-split personal-preparation" aria-labelledby="preparation-title">
+      <h2 id="preparation-title">{copy.preparation}</h2>
+      <ol>
+        {copy.steps.map(([title, detail]) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="ticket-shell ticket-section ticket-split" aria-labelledby="personal-faq-title">
+      <h2 id="personal-faq-title">{site.faq.eyebrow}</h2>
+      <div class="ticket-faq">
+        {copy.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </section>
+
+    <LeadForm content={lead} locale={locale} inquiry="personal-storage" />
+  </main>
+
+  <footer class="ticket-footer">
+    <div class="ticket-shell">
+      <a href={localePaths[locale]}>{site.hero.eyebrow}</a>
+      <a href={`${localePaths[locale]}privacy/`}>{site.footer.privacy}</a>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .personal-header .ticket-languages { margin-inline-start: auto; }
+  .personal-intro { border-bottom: 1px solid var(--ticket-line); }
+  .personal-intro h1 {
+    max-width: 22ch;
+    margin-bottom: 1rem;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  .personal-intro p { max-width: 55ch; }
+  .personal-intro .ticket-button { width: fit-content; margin-top: 1.4rem; }
+  .personal-preparation ol { margin: 0; padding-inline-start: 1.35rem; }
+  .personal-preparation li { padding-inline-start: 0.3rem; }
+  .personal-preparation li + li { margin-top: 1rem; }
+  .personal-preparation h3 { margin-bottom: 0.3rem; }
+</style>

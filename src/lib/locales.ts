@@ -7,6 +7,12 @@ export const localePaths: Record<Locale, string> = {
   ru: "/ru/",
 };
 
-export function canonicalFor(locale: Locale): string {
-  return new URL(localePaths[locale], "https://storum.ge").toString();
+export const personalStoragePaths: Record<Locale, string> = {
+  ka: "/personal-storage/",
+  en: "/en/personal-storage/",
+  ru: "/ru/personal-storage/",
+};
+
+export function canonicalFor(locale: Locale, paths = localePaths): string {
+  return new URL(paths[locale], "https://storum.ge").toString();
 }
