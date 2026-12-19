@@ -1,0 +1,96 @@
+---
+import { ticketCopy } from "../content/ticket";
+import type { Locale } from "../lib/locales";
+import ContactLinks from "./ContactLinks.astro";
+import StorageMenu from "./StorageMenu.astro";
+
+interface Props {
+  locale: Locale;
+  links?: { href: string; label: string }[];
+  showServices?: boolean;
+}
+const { locale, links = [], showServices = true } = Astro.props;
+const copy = ticketCopy[locale];
+const labels = {
+  ka: { close: "მენიუს დახურვა", contact: "კონტაქტი", feedback: "დაგვიკავშირდით" },
+  en: { close: "Close menu", contact: "Contact", feedback: "Send an enquiry" },
+  ru: { close: "Закрыть меню", contact: "Связаться с нами", feedback: "Обратная связь" },
+}[locale];
+---
+
+<details class="ticket-mobile-nav" data-mobile-storage-menu>
+  <summary aria-label={copy.menu}>
+    <svg class="menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    <svg class="menu-close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+  </summary>
+  <button class="mobile-menu-backdrop" type="button" aria-label={labels.close} tabindex="-1" data-close-menu></button>
+  <nav aria-label={copy.navigation}>
+    {links.length > 0 && <ul class="mobile-quick-links">
+      {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    </ul>}
+    {showServices && <StorageMenu locale={locale} inline />}
+    <div class="mobile-menu-contact">
+      <p>{labels.contact}</p>
+      <ContactLinks />
+      <a class="ticket-button mobile-feedback" href="#lead">{labels.feedback}</a>
+    </div>
+  </nav>
+</details>
+
+<style>
+  .menu-close-icon, details[open] .menu-open-icon { display: none; }
+  details[open] .menu-close-icon { display: block; }
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 68px 0 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: rgb(36 39 31 / 56%);
+    cursor: pointer;
+  }
+  .ticket-mobile-nav nav {
+    z-index: 1;
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0 0 0.25rem;
+    border-bottom: 1px solid var(--ticket-line);
+    list-style: none;
+  }
+  .mobile-quick-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.9rem; font-weight: 650; }
+  .mobile-menu-contact { padding-block: 0.8rem 0.55rem; }
+  .mobile-menu-contact p { color: var(--ticket-gold-ink); font-size: 0.78rem; font-weight: 700; }
+  .mobile-feedback { width: fit-content; margin-top: 0.8rem; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>("[data-mobile-storage-menu]").forEach((menu) => {
+    const desktop = window.matchMedia("(min-width: 56rem)");
+    const background = document.querySelectorAll<HTMLElement>("main, .ticket-footer");
+    const updateBackground = () => {
+      background.forEach((element) => { element.inert = menu.open && !desktop.matches; });
+    };
+    const close = (restoreFocus: boolean) => {
+      menu.open = false;
+      updateBackground();
+      if (restoreFocus) menu.querySelector("summary")?.focus();
+    };
+    menu.addEventListener("toggle", updateBackground);
+    desktop.addEventListener("change", () => { if (desktop.matches) close(false); });
+    menu.querySelector("[data-close-menu]")?.addEventListener("click", () => close(true));
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) close(true);
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) close(false);
+    });
+    updateBackground();
+  });
+</script>

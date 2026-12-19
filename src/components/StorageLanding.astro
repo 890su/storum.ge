@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
+import MobileStorageMenu from "./MobileStorageMenu.astro";
 import StorageContact from "./StorageContact.astro";
+import StorageMenu from "./StorageMenu.astro";
 import { content } from "../content/site";
 import type { StorageLandingCopy } from "../content/storage";
 import { ticketCopy } from "../content/ticket";
@@ -34,6 +36,10 @@ const lead = {
       <a class="ticket-brand" href={localePaths[locale]}>
         <img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" />
       </a>
+      <nav class="ticket-nav" aria-label={labels.navigation}>
+        <StorageMenu locale={locale} />
+        <a href="#faq">{site.faq.eyebrow}</a>
+      </nav>
       <nav class="ticket-languages" aria-label={labels.languages}>
         {locales.map((code) => (
           <a href={paths[code]} lang={code} hreflang={code}
@@ -42,6 +48,7 @@ const lead = {
           </a>
         ))}
       </nav>
+      <MobileStorageMenu locale={locale} links={[{ href: "#faq", label: site.faq.eyebrow }]} />
     </div>
   </header>
 
@@ -49,6 +56,10 @@ const lead = {
     <section class="ticket-shell ticket-section storage-intro" aria-labelledby="storage-title">
       <h1 id="storage-title">{copy.heading}</h1>
       <p>{copy.intro}</p>
+      {copy.price && <p class="ticket-rate">
+        <strong>{copy.price.monthly}</strong>
+        <span><b>GEL</b>{copy.price.unit}</span>
+      </p>}
       <a class="ticket-button" href="#lead">{copy.cta}</a>
       <StorageContact locale={locale} />
     </section>
@@ -60,7 +71,7 @@ const lead = {
       </ol>
     </section>
 
-    <section class="ticket-shell ticket-section ticket-split" aria-labelledby="storage-faq-title">
+    <section class="ticket-shell ticket-section ticket-split" id="faq" aria-labelledby="storage-faq-title">
       <h2 id="storage-faq-title">{site.faq.eyebrow}</h2>
       <div class="ticket-faq">
         {copy.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}

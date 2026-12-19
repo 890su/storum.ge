@@ -1,5 +1,5 @@
 ---
-import { businessMessaging, businessPhone } from "../lib/contact";
+import ContactLinks from "./ContactLinks.astro";
 import type { Locale } from "../lib/locales";
 
 interface Props { locale: Locale }
@@ -21,23 +21,26 @@ const copy = {
 ---
 
 <div class="storage-contact">
-  <p><strong>{copy.contact}</strong> {copy.upgrade}</p>
-  <ul>
-    <li><a href={`tel:${businessPhone.e164}`}>{businessPhone.display}</a></li>
-    <li><a href={businessMessaging.whatsapp}>WhatsApp</a></li>
-    <li><a href={businessMessaging.telegram}>Telegram</a></li>
-  </ul>
+  <div>
+    <p><strong>{copy.contact}</strong></p>
+    <p>{copy.upgrade}</p>
+  </div>
+  <ContactLinks />
 </div>
 
 <style>
   .storage-contact {
-    margin-block: 1.1rem;
-    padding: 0.9rem 1rem 0.55rem;
-    border: 1px solid var(--ticket-line);
-    background: var(--ticket-surface);
+    display: grid;
+    gap: 0.35rem 1.6rem;
+    align-items: center;
+    margin-block: 1.35rem 0.25rem;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--ticket-line);
   }
-  .storage-contact p { max-width: 76ch; }
+  .storage-contact p { max-width: 67ch; color: var(--ticket-muted); font-size: 0.88rem; }
+  .storage-contact p + p { margin-top: 0.2rem; }
   .storage-contact strong { color: var(--ticket-ink); }
-  .storage-contact ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
-  .storage-contact a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; text-underline-offset: 0.2em; }
+  @media (min-width: 55rem) {
+    .storage-contact { grid-template-columns: minmax(0, 1fr) max-content; }
+  }
 </style>

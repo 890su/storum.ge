@@ -43,8 +43,9 @@
 .ticket-mobile-nav summary { list-style: none; }
 .ticket-mobile-nav summary::-webkit-details-marker { display: none; }
 .ticket-mobile-nav nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 0.5rem 1rem; border: 1px solid var(--ticket-line); background: var(--ticket-paper); box-shadow: 0 10px 18px #292b2529; }
-.ticket-mobile-nav nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--ticket-line); font-weight: 650; }
-.ticket-mobile-nav nav a:last-child { border-bottom: 0; }
+@media (width < 56rem) {
+  .ticket-page:has(.ticket-mobile-nav[open]) { overflow: hidden; }
+}
 
 .ticket-dock { padding-top: clamp(0.8rem, 1.55vw, 1.8rem); }
 .ticket-hero { display: grid; width: min(calc(100% - 2 * var(--ticket-gutter)), var(--ticket-width)); margin-inline: auto; }
@@ -73,8 +74,8 @@
 .ticket-plate img { width: 100%; height: auto; }
 .ticket-measure-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ticket-measure { position: absolute; color: #fff4d7; background: #312b21e0; padding: 0.12em 0.32em; font: 650 clamp(0.62rem, 1.1vw, 1rem)/1.05 var(--body); white-space: nowrap; }
-.ticket-measure-width { top: 32%; left: 36.5%; transform: translate(-50%, -10%); }
-.ticket-measure-height { top: 46%; left: 44.1%; }
+.ticket-measure-width { top: 33.4%; left: 36.3%; transform: translate(-50%, -10%); }
+.ticket-measure-height { top: 46.3%; left: 42.8%; }
 .ticket-cutaway figcaption { padding-block: 0.25rem 0.35rem; color: var(--ticket-muted); font-size: 0.76rem; }
 
 .ticket-estimate { position: relative; z-index: 1; }
@@ -174,10 +175,13 @@
   .ticket-operation-fields { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 56rem) {
   .ticket-nav { display: flex; }
   .ticket-mobile-nav { display: none; }
   .ticket-languages { margin-inline-start: 0; }
+}
+
+@media (min-width: 50rem) {
   .ticket-hero {
     width: min(calc(100% - var(--ticket-gutter)), calc(var(--ticket-width) + var(--ticket-gutter)));
     margin-inline: max(var(--ticket-gutter), calc((100% - var(--ticket-width)) / 2)) 0;
@@ -203,7 +207,7 @@
 @media (min-width: 66rem) {
   .ticket-header-inner { min-height: 74px; }
   .ticket-header-cta { display: flex; min-height: 44px; }
-  .ticket-page:not(:lang(ka)) :is(.ticket-nav a, .ticket-header-cta) { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: 0.095em; text-transform: uppercase; }
+  .ticket-page:not(:lang(ka)) :is(.ticket-nav > a, .ticket-nav .storage-menu-trigger, .ticket-header-cta) { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: 0.095em; text-transform: uppercase; }
   .ticket-header-note { display: block; max-width: 18ch; padding-left: 1rem; border-left: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.76rem; letter-spacing: 0.055em; }
   .ticket-spec { display: block; width: fit-content; max-width: 40ch; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--ticket-line); color: var(--ticket-muted); font-size: 0.81rem; }
   .ticket-intro { align-self: start; padding-inline-end: clamp(1rem, 2.5vw, 2rem); }

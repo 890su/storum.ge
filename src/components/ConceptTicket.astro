@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
+import MobileStorageMenu from "./MobileStorageMenu.astro";
 import StorageContact from "./StorageContact.astro";
+import StorageMenu from "./StorageMenu.astro";
 import { content } from "../content/site";
 import { inventory } from "../content/inventory";
 import { seasonalStorage } from "../content/seasonal";
@@ -53,6 +55,7 @@ const lead = {
       <a class="ticket-brand" href={pagePaths[locale]}><img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" /></a>
       <span class="ticket-header-note">{site.hero.eyebrow}</span>
       <nav class="ticket-nav" aria-label={copy.navigation}>
+        {primary && <StorageMenu locale={locale} />}
         {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
       </nav>
       <nav class="ticket-languages" aria-label={copy.languages}>
@@ -68,15 +71,7 @@ const lead = {
         </svg>
       </a>
       <a class="ticket-button ticket-header-cta" href="#calculator">{site.nav.cta}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>
-      <details class="ticket-mobile-nav" data-ticket-menu>
-        <summary aria-label={copy.menu}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-        </summary>
-        <nav aria-label={copy.navigation}>
-          {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
-          <a href="#calculator">{site.hero.primaryCta}</a>
-        </nav>
-      </details>
+      <MobileStorageMenu locale={locale} links={[...distinctLinks, { href: "#calculator", label: site.hero.primaryCta }]} showServices={primary} />
     </div>
   </header>
 
@@ -94,17 +89,17 @@ const lead = {
         </div>
         <figure class="ticket-cutaway">
           <div class="ticket-plate">
-            <img src="/assets/warehouse-section-1705.webp"
-              srcset="/assets/warehouse-section-1080.webp 1080w, /assets/warehouse-section-1705.webp 1705w"
+            <img src="/assets/warehouse-long-1362.webp"
+              srcset="/assets/warehouse-long-720.webp 720w, /assets/warehouse-long-1080.webp 1080w, /assets/warehouse-long-1362.webp 1362w"
               sizes="(min-width: 80rem) 69vw, (min-width: 50rem) 62vw, 100vw"
-              width="1705" height="922" fetchpriority="high" alt={copy.imageAlt} />
+              width="1362" height="736" fetchpriority="high" alt={copy.imageAlt} />
             <svg class="ticket-measure-lines" viewBox="0 0 1705 922" aria-hidden="true">
               <g fill="none" stroke="#ffe0a0" stroke-width="2.5">
-                <path d="M538 332H708 M538 330v24 M708 330v24 M740 355v170 M718 355h25 M718 525h25" />
+                <path d="M541 345H696 M541 343v14 M696 343v14 M716 362v161 M706 362h20 M706 523h20" />
               </g>
               <g fill="#ffe0a0">
-                <circle cx="538" cy="332" r="4" /><circle cx="708" cy="332" r="4" />
-                <circle cx="740" cy="355" r="4" /><circle cx="740" cy="525" r="4" />
+                <circle cx="541" cy="345" r="4" /><circle cx="696" cy="345" r="4" />
+                <circle cx="716" cy="362" r="4" /><circle cx="716" cy="523" r="4" />
               </g>
             </svg>
             <span class="ticket-measure ticket-measure-width" aria-hidden="true">{dimension(palletDimensionsCm.width / 100)}</span>
@@ -177,7 +172,7 @@ const lead = {
         <div><h2 id="ticket-dimensions-title">{copy.diagram}</h2><p>{copy.dimensions}</p></div>
         <div>
           <figure class="ticket-dimensions-detail" aria-hidden="true">
-            <img src="/assets/warehouse-section-1080.webp" width="1080" height="584" loading="lazy" alt="" />
+            <img src="/assets/warehouse-long-1080.webp" width="1080" height="584" loading="lazy" alt="" />
           </figure>
           <ul class="ticket-proofs">
             {site.proofs.map((proof) => <li>{proof}</li>)}
@@ -354,13 +349,4 @@ const lead = {
     update();
   }
 
-  const menu = document.querySelector<HTMLDetailsElement>("[data-ticket-menu]");
-  menu?.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
-  });
-  menu?.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !menu.open) return;
-    menu.open = false;
-    menu.querySelector("summary")?.focus();
-  });
 </script>

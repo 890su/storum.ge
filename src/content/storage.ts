@@ -12,6 +12,7 @@ export type StorageLandingCopy = {
   formIntro: string;
   product: string;
   details: string;
+  price?: { monthly: number; unit: string };
 };
 
 export const personalStorage: Record<Locale, StorageLandingCopy> = {

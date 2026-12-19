@@ -1,8 +1,10 @@
 import type { Locale } from "../lib/locales";
 import type { SeasonalService } from "../lib/storage-services";
 import type { StorageLandingCopy } from "./storage";
+import { prices } from "../lib/pricing";
 
 const motorcycleSpaces = 2;
+const motorcycleMonthlyRate = motorcycleSpaces * prices.storagePerMonth;
 
 export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLandingCopy>> = {
   "tire-storage": {
@@ -78,8 +80,9 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       title: "მოტოციკლის შენახვა ბათუმში | Storum",
       description: `მოტოციკლის შენახვა ბათუმში სეზონურად ან გამგზავრების პერიოდში. ერთი მოტოციკლი ${motorcycleSpaces} პალეტის ადგილს იკავებს. გაანგარიშებისთვის მიუთითეთ მოდელი და თარიღები.`,
       heading: "მოტოციკლის შენახვა ბათუმში",
+      price: { monthly: motorcycleMonthlyRate, unit: "თვეში ერთ მოტოციკლზე" },
       intro: `თუ გამგზავრების ან სეზონური შესვენების დროს მოტოციკლისთვის ადგილი გჭირდებათ, მოგვწერეთ მისი მოდელი და თარიღები. ერთი მოტოციკლი ${motorcycleSpaces} პალეტის ადგილს იკავებს. მიღებასა და შენახვის ფასს წინასწარ შევათანხმებთ.`,
-      cta: "გაიგეთ მოტოციკლის შენახვის ფასი",
+      cta: "შეათანხმეთ მოტოციკლის შენახვა",
       preparation: "როგორ შევათანხმოთ მოტოციკლის შენახვა",
       steps: [
         ["მოგვწერეთ მოდელი და ზომები", "მიუთითეთ მოტოციკლის მარკა და მოდელი. თუ იცით, დაამატეთ მისი სიგრძე და სიგანე."],
@@ -88,7 +91,7 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       ],
       faq: [
         ["რამდენ ადგილს იკავებს ერთი მოტოციკლი?", `ერთი მოტოციკლი ${motorcycleSpaces} პალეტის ადგილს იკავებს.`],
-        ["რა ღირს მოტოციკლის შენახვა?", "მოგვწერეთ მოდელი და სასურველი ვადა. ღირებულებას განაცხადის მიხედვით დავაზუსტებთ."],
+        ["რა ღირს მოტოციკლის შენახვა?", `ერთი მოტოციკლის შენახვა თვეში ${motorcycleMonthlyRate} ლარი ღირს. ტარიფი ${motorcycleSpaces} პალეტის ადგილის მიხედვით ითვლება.`],
         ["შეიძლება მოტოციკლის დატოვება გამგზავრების პერიოდში?", "მიუთითეთ სასურველი თარიღები. თავისუფალ ადგილსა და მიღების პირობებს წინასწარ დავადასტურებთ."],
         ["როგორ შევათანხმო მოტოციკლის გატანა?", "დაგვიკავშირდით საწყობში მოსვლამდე, რომ გატანის თარიღი შევათანხმოთ."],
       ],
@@ -100,8 +103,9 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       title: "Motorcycle Storage in Batumi | Storum",
       description: `Ask about motorcycle storage in Batumi for the off-season or while you’re away. One motorcycle uses ${motorcycleSpaces} pallet spaces. Share your model and dates for a quote.`,
       heading: "Motorcycle storage in Batumi",
+      price: { monthly: motorcycleMonthlyRate, unit: "per motorcycle / month" },
       intro: `Need somewhere to leave a motorcycle in the off-season or while you’re away? One motorcycle uses ${motorcycleSpaces} pallet spaces. Send us your model and dates so we can confirm availability, drop-off conditions and cost before you visit.`,
-      cta: "Get a motorcycle storage quote",
+      cta: "Enquire about motorcycle storage",
       preparation: "How to arrange motorcycle storage",
       steps: [
         ["Tell us the make and model", "Include the length and width if you know them."],
@@ -110,7 +114,7 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       ],
       faq: [
         ["How much space does one motorcycle use?", `One motorcycle uses ${motorcycleSpaces} pallet spaces.`],
-        ["How much does motorcycle storage cost?", "Send your model and preferred dates for a quote."],
+        ["How much does motorcycle storage cost?", `Storage costs GEL ${motorcycleMonthlyRate} per motorcycle per month, based on ${motorcycleSpaces} pallet spaces.`],
         ["Can I leave the motorcycle while I’m away?", "Include your travel dates in the request. We’ll confirm whether space is available for that period."],
         ["How do I arrange collection?", "Call or message Storum in advance to agree a collection date."],
       ],
@@ -122,8 +126,9 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       title: "Хранение мотоциклов в Батуми | Storum",
       description: `Хранение мотоцикла в Батуми в межсезонье или на время отъезда. Один мотоцикл занимает ${motorcycleSpaces} паллето-места. Укажите модель и даты для расчёта.`,
       heading: "Хранение мотоциклов в Батуми",
+      price: { monthly: motorcycleMonthlyRate, unit: "за мотоцикл в месяц" },
       intro: `Нужно оставить мотоцикл в Батуми в межсезонье или на время отъезда? Один мотоцикл занимает ${motorcycleSpaces} паллето-места. Сообщите модель и нужные даты, чтобы мы подтвердили наличие места, условия приёмки и стоимость.`,
-      cta: "Узнать стоимость хранения мотоцикла",
+      cta: "Согласовать хранение мотоцикла",
       preparation: "Как согласовать хранение мотоцикла",
       steps: [
         ["Сообщите марку и модель", "Добавьте длину и ширину мотоцикла, если они известны."],
@@ -132,7 +137,7 @@ export const seasonalStorage: Record<SeasonalService, Record<Locale, StorageLand
       ],
       faq: [
         ["Сколько места занимает один мотоцикл?", `Один мотоцикл занимает ${motorcycleSpaces} паллето-места.`],
-        ["Сколько стоит хранение мотоцикла?", "Для расчёта укажите модель и желаемые даты. Стоимость согласуем по заявке."],
+        ["Сколько стоит хранение мотоцикла?", `Хранение стоит ${motorcycleMonthlyRate} GEL за мотоцикл в месяц. Ставка рассчитывается по двум паллето-местам.`],
         ["Можно ли оставить мотоцикл на время отъезда?", "Укажите предполагаемый период в заявке. Проверим наличие места на эти даты и согласуем приёмку."],
         ["Как забрать мотоцикл?", "Напишите или позвоните заранее, чтобы согласовать дату выдачи."],
       ],
