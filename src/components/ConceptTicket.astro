@@ -1,15 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
-import MobileStorageMenu from "./MobileStorageMenu.astro";
+import SiteHeader from "./SiteHeader.astro";
 import StorageContact from "./StorageContact.astro";
-import StorageMenu from "./StorageMenu.astro";
 import { content } from "../content/site";
 import { inventory } from "../content/inventory";
 import { seasonalStorage } from "../content/seasonal";
 import { oversizedStorage, personalStorage } from "../content/storage";
 import { ticketCopy, ticketPaths } from "../content/ticket";
-import { localePaths, locales, personalStoragePaths, type Locale } from "../lib/locales";
+import { localePaths, personalStoragePaths, type Locale } from "../lib/locales";
 import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
 import { businessPhone } from "../lib/contact";
 import { inventoryServices, seasonalServices, storagePaths } from "../lib/storage-services";
@@ -50,30 +49,8 @@ const lead = {
 ---
 
 <BaseLayout locale={locale} title={site.meta.title} description={site.meta.description} indexable={primary} pageClass="ticket-page" skipLabel={copy.skip}>
-  <header class="ticket-header">
-    <div class="ticket-shell ticket-header-inner">
-      <a class="ticket-brand" href={pagePaths[locale]}><img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" /></a>
-      <span class="ticket-header-note">{site.hero.eyebrow}</span>
-      <nav class="ticket-nav" aria-label={copy.navigation}>
-        {primary && <StorageMenu locale={locale} />}
-        {distinctLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
-      </nav>
-      <nav class="ticket-languages" aria-label={copy.languages}>
-        {locales.map((code) => (
-          <a href={pagePaths[code]} lang={code} hreflang={code} aria-label={content[code].localeName} aria-current={code === locale ? "page" : undefined}>
-            {code.toUpperCase()}
-          </a>
-        ))}
-      </nav>
-      <a class="ticket-header-phone" href={`tel:${businessPhone.e164}`} aria-label={`${copy.call}: ${businessPhone.display}`}>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6.5 3.5h2.7l1.5 4-2.2 1.8a13.6 13.6 0 0 0 6.2 6.2l1.8-2.2 4 1.5v2.7a2.8 2.8 0 0 1-3.1 2.8A16 16 0 0 1 3.7 6.6a2.8 2.8 0 0 1 2.8-3.1Z" />
-        </svg>
-      </a>
-      <a class="ticket-button ticket-header-cta" href="#calculator">{site.nav.cta}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>
-      <MobileStorageMenu locale={locale} links={[...distinctLinks, { href: "#calculator", label: site.hero.primaryCta }]} showServices={primary} />
-    </div>
-  </header>
+  <SiteHeader locale={locale} homeHref={pagePaths[locale]} languagePaths={pagePaths} links={distinctLinks} ctaHref="#calculator"
+    mobileLinks={[...distinctLinks, { href: "#calculator", label: site.hero.primaryCta }]} showServices={primary} />
 
   <main id="main" tabindex="-1">
     <section class="ticket-dock" aria-labelledby="ticket-title">

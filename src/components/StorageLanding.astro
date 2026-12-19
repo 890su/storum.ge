@@ -1,13 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
-import MobileStorageMenu from "./MobileStorageMenu.astro";
+import SiteHeader from "./SiteHeader.astro";
 import StorageContact from "./StorageContact.astro";
-import StorageMenu from "./StorageMenu.astro";
 import { content } from "../content/site";
 import type { StorageLandingCopy } from "../content/storage";
 import { ticketCopy } from "../content/ticket";
-import { localePaths, locales, type Locale } from "../lib/locales";
+import { localePaths, type Locale } from "../lib/locales";
 import type { StorageInquiry } from "../lib/storage-services";
 import "../styles/ticket.css";
 
@@ -20,6 +19,12 @@ interface Props {
 const { locale, copy, paths, inquiry } = Astro.props;
 const site = content[locale];
 const labels = ticketCopy[locale];
+const home = localePaths[locale];
+const navLinks = [
+  { href: `${home}#services`, label: site.nav.pricing },
+  { href: `${home}#process`, label: site.nav.process },
+  { href: "#faq", label: site.nav.faq },
+];
 const lead = {
   ...site.lead,
   title: copy.cta,
@@ -31,30 +36,12 @@ const lead = {
 
 <BaseLayout locale={locale} title={copy.title} description={copy.description} pageClass="ticket-page"
   skipLabel={labels.skip} alternatePaths={paths} serviceName={copy.heading}>
-  <header class="ticket-header storage-header">
-    <div class="ticket-shell ticket-header-inner">
-      <a class="ticket-brand" href={localePaths[locale]}>
-        <img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" />
-      </a>
-      <nav class="ticket-nav" aria-label={labels.navigation}>
-        <StorageMenu locale={locale} />
-        <a href="#faq">{site.faq.eyebrow}</a>
-      </nav>
-      <nav class="ticket-languages" aria-label={labels.languages}>
-        {locales.map((code) => (
-          <a href={paths[code]} lang={code} hreflang={code}
-            aria-label={content[code].localeName} aria-current={code === locale ? "page" : undefined}>
-            {code.toUpperCase()}
-          </a>
-        ))}
-      </nav>
-      <MobileStorageMenu locale={locale} links={[{ href: "#faq", label: site.faq.eyebrow }]} />
-    </div>
-  </header>
+  <SiteHeader locale={locale} homeHref={home} languagePaths={paths} links={navLinks} ctaHref="#lead"
+    mobileLinks={[...navLinks, { href: "#lead", label: site.nav.cta }]} />
 
   <main id="main">
     <section class="ticket-shell ticket-section storage-intro" aria-labelledby="storage-title">
-      <h1 id="storage-title">{copy.heading}</h1>
+      <div class="ticket-intro"><h1 id="storage-title">{copy.heading}</h1></div>
       <p>{copy.intro}</p>
       {copy.price && <p class="ticket-rate">
         <strong>{copy.price.monthly}</strong>
@@ -90,15 +77,9 @@ const lead = {
 </BaseLayout>
 
 <style>
-  .storage-header .ticket-languages { margin-inline-start: auto; }
   .storage-intro { border-bottom: 1px solid var(--ticket-line); }
-  .storage-intro h1 {
-    max-width: 22ch;
-    margin-bottom: 1rem;
-    font-size: clamp(2.2rem, 6vw, 5rem);
-    font-weight: 650;
-    text-wrap: balance;
-  }
+  .storage-intro .ticket-intro { padding-bottom: 0; }
+  .storage-intro h1 { max-width: 24ch; text-wrap: balance; }
   .storage-intro p { max-width: 55ch; }
   .storage-intro .ticket-button { width: fit-content; margin-top: 1.4rem; }
   .storage-preparation ol { margin: 0; padding-inline-start: 1.35rem; }

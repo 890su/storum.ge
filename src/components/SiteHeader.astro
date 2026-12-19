@@ -1,0 +1,49 @@
+---
+import MobileStorageMenu from "./MobileStorageMenu.astro";
+import StorageMenu from "./StorageMenu.astro";
+import { content } from "../content/site";
+import { ticketCopy } from "../content/ticket";
+import { locales, type Locale } from "../lib/locales";
+import { businessPhone } from "../lib/contact";
+import "@fontsource-variable/roboto-condensed/wght-italic.css";
+
+interface Link { href: string; label: string }
+interface Props {
+  locale: Locale;
+  homeHref: string;
+  languagePaths: Record<Locale, string>;
+  links: Link[];
+  ctaHref: string;
+  mobileLinks?: Link[];
+  showServices?: boolean;
+  class?: string;
+}
+const { locale, homeHref, languagePaths, links, ctaHref, mobileLinks = links, showServices = true, class: className } = Astro.props;
+const site = content[locale];
+const copy = ticketCopy[locale];
+---
+
+<header class:list={["ticket-header", className]}>
+  <div class="ticket-shell ticket-header-inner">
+    <a class="ticket-brand" href={homeHref}><img src="/assets/storum_logo-album.png" alt="Storum" width="870" height="200" /></a>
+    <span class="ticket-header-note">{site.hero.eyebrow}</span>
+    <nav class="ticket-nav" aria-label={copy.navigation}>
+      {showServices && <StorageMenu locale={locale} />}
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <nav class="ticket-languages" aria-label={copy.languages}>
+      {locales.map((code) => (
+        <a href={languagePaths[code]} lang={code} hreflang={code} aria-label={content[code].localeName} aria-current={code === locale ? "page" : undefined}>
+          {code.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+    <a class="ticket-header-phone" href={`tel:${businessPhone.e164}`} aria-label={`${copy.call}: ${businessPhone.display}`}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.5 3.5h2.7l1.5 4-2.2 1.8a13.6 13.6 0 0 0 6.2 6.2l1.8-2.2 4 1.5v2.7a2.8 2.8 0 0 1-3.1 2.8A16 16 0 0 1 3.7 6.6a2.8 2.8 0 0 1 2.8-3.1Z" />
+      </svg>
+    </a>
+    <a class="ticket-button ticket-header-cta" href={ctaHref}>{site.nav.cta}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>
+    <MobileStorageMenu locale={locale} links={mobileLinks} showServices={showServices} />
+  </div>
+</header>
