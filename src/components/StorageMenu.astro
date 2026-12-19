@@ -2,8 +2,8 @@
 import { inventory } from "../content/inventory";
 import { seasonalStorage } from "../content/seasonal";
 import { personalStorage } from "../content/storage";
-import { localePaths, personalStoragePaths, type Locale } from "../lib/locales";
-import { inventoryServices, seasonalServices, storagePaths } from "../lib/storage-services";
+import { personalStoragePaths, type Locale } from "../lib/locales";
+import { cargoServices, inventoryServices, seasonalServices, storagePaths } from "../lib/storage-services";
 
 interface Props { locale: Locale; inline?: boolean }
 const { locale, inline = false } = Astro.props;
@@ -17,7 +17,7 @@ const groups = [
     label: labels.business,
     links: [
       ...inventoryServices.map((service) => ({ href: storagePaths(service)[locale], label: inventory[service][locale].linkTitle })),
-      { href: `${localePaths[locale]}#oversized-storage`, label: labels.oversized },
+      ...cargoServices.map((service) => ({ href: storagePaths(service)[locale], label: labels.oversized })),
     ],
   },
   {

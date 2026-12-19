@@ -2,12 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
 import SiteHeader from "./SiteHeader.astro";
+import StorageCalculator from "./StorageCalculator.astro";
 import StorageContact from "./StorageContact.astro";
 import { content } from "../content/site";
 import { storageImages } from "../content/storage-images";
 import type { StorageLandingCopy } from "../content/storage";
 import { ticketCopy } from "../content/ticket";
 import { localePaths, type Locale } from "../lib/locales";
+import { prices } from "../lib/pricing";
+import { initialQuote, palletMode, type CalculatorMode } from "../lib/quote";
 import type { StorageInquiry } from "../lib/storage-services";
 import "../styles/ticket.css";
 
@@ -22,6 +25,17 @@ const site = content[locale];
 const labels = ticketCopy[locale];
 const home = localePaths[locale];
 const image = storageImages[inquiry];
+const calculatorModes: Partial<Record<StorageInquiry, CalculatorMode>> = {
+  "regular-inventory-storage": palletMode(),
+  "temporary-inventory-storage": palletMode(),
+  "personal-storage": palletMode(1),
+  "motorcycle-storage": {
+    palletsPerUnit: 2, defaultUnits: 1, handling: false,
+    unitLabel: { ka: "მოტოციკლების რაოდენობა", en: "Motorcycles", ru: "Количество мотоциклов" },
+  },
+};
+const mode = calculatorModes[inquiry];
+const rate = copy.price ?? (mode?.palletsPerUnit === 1 ? { monthly: prices.storagePerMonth, unit: labels.rateUnit } : undefined);
 const navLinks = [
   { href: `${home}#services`, label: site.nav.pricing },
   { href: `${home}#process`, label: site.nav.process },
@@ -41,24 +55,30 @@ const lead = {
   <SiteHeader locale={locale} homeHref={home} languagePaths={paths} links={navLinks} ctaHref="#lead"
     mobileLinks={[...navLinks, { href: "#lead", label: site.nav.cta }]} />
 
-  <main id="main">
-    <section class="ticket-shell ticket-section storage-intro" aria-labelledby="storage-title">
-      <div class="storage-intro-text">
-        <div class="ticket-intro"><h1 id="storage-title">{copy.heading}</h1></div>
-        <p>{copy.intro}</p>
-        {copy.price && <p class="ticket-rate">
-          <strong>{copy.price.monthly}</strong>
-          <span><b>GEL</b>{copy.price.unit}</span>
-        </p>}
-        <a class="ticket-button" href="#lead">{copy.cta}</a>
+  <main id="main" tabindex="-1">
+    <section class="ticket-dock storage-dock" aria-labelledby="storage-title">
+      <div class="ticket-hero">
+        <div class="ticket-intro">
+          <h1 id="storage-title"><span>{copy.heading}</span></h1>
+          <p class="ticket-offer">{copy.intro}</p>
+          {rate && <p class="ticket-rate">
+            <strong>{rate.monthly}</strong>
+            <span><b>GEL</b>{rate.unit}</span>
+          </p>}
+          {!mode && <a class="ticket-button storage-cta" href="#lead">{copy.cta}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>}
+        </div>
+        <figure class="ticket-cutaway">
+          <div class="ticket-plate">
+            <img src={image.src} srcset={image.srcset} sizes="(min-width: 80rem) 69vw, (min-width: 50rem) 62vw, 100vw"
+              width={image.width} height={image.height} fetchpriority="high" alt={image.alt[locale]} />
+          </div>
+          <figcaption>{labels.illustrative}</figcaption>
+        </figure>
       </div>
-      <figure class="storage-figure">
-        <img src={image.src} srcset={image.srcset} sizes="(min-width: 50rem) 55vw, 100vw"
-          width={image.width} height={image.height} fetchpriority="high" alt={image.alt[locale]} />
-        <figcaption>{labels.illustrative}</figcaption>
-      </figure>
-      <div class="storage-intro-contact"><StorageContact locale={locale} /></div>
+      {mode && <StorageCalculator locale={locale} mode={mode} />}
     </section>
+
+    <div class="ticket-shell"><StorageContact locale={locale} /></div>
 
     <section class="ticket-shell ticket-section ticket-split storage-preparation" aria-labelledby="preparation-title">
       <h2 id="preparation-title">{copy.preparation}</h2>
@@ -74,7 +94,7 @@ const lead = {
       </div>
     </section>
 
-    <LeadForm content={lead} locale={locale} inquiry={inquiry} />
+    <LeadForm content={lead} locale={locale} inquiry={inquiry} quote={mode && initialQuote(locale, mode)} />
   </main>
 
   <footer class="ticket-footer">
@@ -86,19 +106,12 @@ const lead = {
 </BaseLayout>
 
 <style>
-  .storage-intro { border-bottom: 1px solid var(--ticket-line); }
-  .storage-intro { display: grid; gap: 1.4rem; }
-  .storage-intro .ticket-intro { padding-bottom: 0; }
-  .storage-figure { min-width: 0; margin: 0; }
-  .storage-figure img { display: block; width: 100%; height: auto; }
-  .storage-figure figcaption { padding-top: 0.3rem; color: var(--ticket-muted); font-size: 0.76rem; }
+  .storage-dock .ticket-intro h1 { font-size: clamp(1.7rem, 5vw, 2.9rem); text-wrap: balance; }
+  .storage-dock .ticket-intro h1 span { max-width: none; }
+  .storage-cta { width: fit-content; margin-top: 1.2rem; }
   @media (min-width: 50rem) {
-    .storage-intro { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
-    .storage-intro-contact { grid-column: 1 / -1; }
+    .storage-dock .ticket-intro h1 { font-size: clamp(1.8rem, 2.9vw, 3rem); }
   }
-  .storage-intro h1 { max-width: 24ch; text-wrap: balance; }
-  .storage-intro p { max-width: 55ch; }
-  .storage-intro .ticket-button { width: fit-content; margin-top: 1.4rem; }
   .storage-preparation ol { margin: 0; padding-inline-start: 1.35rem; }
   .storage-preparation li { padding-inline-start: 0.3rem; }
   .storage-preparation li + li { margin-top: 1rem; }

@@ -45,9 +45,8 @@ const titleId = `${sectionId}-title`;
     <form class="lead-form" method="post" action="/api/lead" data-lead-form novalidate
       data-success={content.success} data-error={content.error} data-required={content.required} data-invalid-quote={quote?.invalid}>
       <input type="hidden" name="locale" value={locale} />
-      {inquiry
-        ? <input type="hidden" name="service" value={inquiry} />
-        : <input type="hidden" name="estimate" id="lead-estimate" value={(quote?.estimate ?? calculateStorage(defaultCalculation)).toFixed(2)} />}
+      {inquiry && <input type="hidden" name="service" value={inquiry} />}
+      {(quote || !inquiry) && <input type="hidden" name="estimate" id="lead-estimate" value={(quote?.estimate ?? calculateStorage(defaultCalculation)).toFixed(2)} />}
       {quote && <>
         <input type="hidden" id="lead-pallets" name="pallets" value={quote.pallets} />
         <input type="hidden" name="quote" value={quote.payload} data-lead-quote />

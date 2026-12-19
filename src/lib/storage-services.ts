@@ -15,8 +15,10 @@ export const inventoryServices = ["regular-inventory-storage", "temporary-invent
 export type InventoryService = (typeof inventoryServices)[number];
 export const seasonalServices = ["tire-storage", "motorcycle-storage"] as const;
 export type SeasonalService = (typeof seasonalServices)[number];
+export const cargoServices = ["oversized-storage"] as const;
+export type CargoService = (typeof cargoServices)[number];
 
-export function storagePaths(service: InventoryService | SeasonalService): Record<Locale, string> {
+export function storagePaths(service: InventoryService | SeasonalService | CargoService): Record<Locale, string> {
   return {
     ka: `${localePaths.ka}${service}/`,
     en: `${localePaths.en}${service}/`,

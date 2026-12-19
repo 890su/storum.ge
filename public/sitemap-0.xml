@@ -85,6 +85,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/temporary-inventory-storage/"/>
   </url>
   <url>
+    <loc>https://storum.ge/oversized-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/oversized-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/oversized-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/oversized-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/oversized-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/oversized-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/oversized-storage/"/>
+  </url>
+  <url>
     <loc>https://storum.ge/tire-storage/</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/tire-storage/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/tire-storage/"/>

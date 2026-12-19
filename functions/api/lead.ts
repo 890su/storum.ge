@@ -106,11 +106,13 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
     ? inquiryLabels[payload.service as StorageInquiry] : "";
 
   if (!name || !contact || !product || !consent) return json({ ok: false }, 400);
-  if (service ? !comment || payload.quote !== undefined : !Number.isFinite(pallets) || pallets < 1 || pallets > 999) {
+  const hasQuote = payload.quote !== undefined;
+  if (hasQuote ? !quote || quote.pallets !== pallets
+    : service ? !comment : !Number.isFinite(pallets) || pallets < 1 || pallets > 999) {
     return json({ ok: false }, 400);
   }
-  if (payload.quote !== undefined && (!quote || quote.pallets !== pallets)) return json({ ok: false }, 400);
-  const estimate = service ? "" : quote ? calculateStorage(quote).toFixed(2) : clean(payload.estimate, 30);
+  const estimate = quote ? calculateStorage(quote).toFixed(2) : service ? "" : clean(payload.estimate, 30);
+  const motorcycles = quote && payload.service === "motorcycle-storage" ? quote.pallets / 2 : 0;
 
   if (env.TURNSTILE_SECRET) {
     const token = clean(payload["cf-turnstile-response"], 4096);
@@ -135,7 +137,8 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
     `<b>Contact:</b> ${escapeHtml(contact)}`,
     service ? `<b>Service:</b> ${service}` : "",
     `<b>Cargo:</b> ${escapeHtml(product)}`,
-    service ? "" : `<b>Pallets:</b> ${pallets}`,
+    motorcycles ? `<b>Motorcycles:</b> ${motorcycles}` : "",
+    service && !quote ? "" : `<b>Pallets:</b> ${pallets}`,
     quote ? `<b>Storage months:</b> ${quote.months}` : "",
     quote ? `<b>Handling:</b> receiving ${quote.inbound ? "yes" : "no"} · dispatch ${quote.outbound ? "yes" : "no"}` : "",
     quote?.stretchPallets ? `<b>Stretch wrapping:</b> ${quote.stretchPallets} pallets` : "",

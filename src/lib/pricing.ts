@@ -1,6 +1,7 @@
 export const prices = {
   storagePerMonth: 53,
   mechanicalHandling: 3.97,
+  manualHandlingPerTonne: 26.49,
   stretchWrap: 2.32,
   boxPicking: 0.26,
 } as const;

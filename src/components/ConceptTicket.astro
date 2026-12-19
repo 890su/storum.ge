@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
 import SiteHeader from "./SiteHeader.astro";
+import StorageCalculator from "./StorageCalculator.astro";
 import StorageContact from "./StorageContact.astro";
 import { content } from "../content/site";
 import { inventory } from "../content/inventory";
@@ -10,8 +11,9 @@ import { oversizedStorage, personalStorage } from "../content/storage";
 import { storageImages } from "../content/storage-images";
 import { ticketCopy, ticketPaths } from "../content/ticket";
 import { localePaths, personalStoragePaths, type Locale } from "../lib/locales";
-import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
+import { palletDimensionsCm, prices } from "../lib/pricing";
 import { businessPhone } from "../lib/contact";
+import { initialQuote, palletMode } from "../lib/quote";
 import { inventoryServices, seasonalServices, storagePaths } from "../lib/storage-services";
 import "@fontsource-variable/roboto-condensed/wght-italic.css";
 import "../styles/ticket.css";
@@ -28,26 +30,14 @@ const inventoryHeading = {
 const oversized = oversizedStorage[locale];
 const oversizedImage = storageImages["oversized-storage"];
 const copy = ticketCopy[locale];
-const initial = defaultCalculation;
-const total = calculateStorage(initial);
-const initialStorage = initial.pallets * initial.months * prices.storagePerMonth;
-const gel = (amount: number) => `${formatGel(amount, locale)} GEL`;
 const dimension = (value: number) => `${new Intl.NumberFormat(locale).format(value)} ${copy.meter}`;
-const quantityFields = [
-  { name: "pallets", label: site.calculator.pallets, max: 999, icon: "pallet" },
-  { name: "months", label: site.calculator.months, max: maxEstimateMonths, icon: "calendar" },
-] as const;
 const distinctLinks = [
   { href: "#services", label: site.nav.pricing },
   { href: "#process", label: site.nav.process },
   { href: "#faq", label: site.nav.faq },
 ];
 const privacyPath = locale === "ka" ? "/privacy/" : `/${locale}/privacy/`;
-const lead = {
-  estimate: total, pallets: initial.pallets, payload: JSON.stringify(initial), label: copy.quoteSummary,
-  summary: `${site.calculator.pallets}: ${initial.pallets} · ${site.calculator.months}: ${initial.months} · ${gel(total)}`,
-  edit: copy.edit, more: copy.more, invalid: copy.invalid,
-};
+const lead = initialQuote(locale, palletMode());
 ---
 
 <BaseLayout locale={locale} title={site.meta.title} description={site.meta.description} indexable={primary} pageClass="ticket-page" skipLabel={copy.skip}>
@@ -87,61 +77,7 @@ const lead = {
           <figcaption>{copy.illustrative}</figcaption>
         </figure>
       </div>
-      <div class="ticket-shell ticket-estimate">
-        <form class="ticket-calculator" id="calculator" action="#lead" aria-labelledby="estimate-title"
-          data-ticket-calculator data-locale={locale} data-invalid={copy.invalid}>
-          <h2 class="sr-only" id="estimate-title">{copy.estimate}</h2>
-          <div class="ticket-calculator-bar">
-            {quantityFields.map(({ name, label, max, icon }) => (
-              <div class="ticket-quantity">
-                <label for={`section-${name}`}>{label}</label>
-                <div class="ticket-quantity-control">
-                  <svg class="ticket-quantity-icon" width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                    {icon === "pallet" ? <path d="M3 27h30v5H3zM5 27V9l13-4 13 4v18M5 15l13-3 13 3M5 21l13-2 13 2M18 5v22M8 32v-5m20 0v5" />
-                      : <path d="M6 9h24v23H6zM6 16h24M12 5v8m12-8v8M11 21h3m3 0h3m3 0h3m-15 5h3m3 0h3m3 0h3" />}
-                  </svg>
-                  <div class="ticket-stepper">
-                    <button type="button" data-quantity={name} data-step="-1" aria-label={`${copy.decrease}: ${label}`}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" /></svg>
-                    </button>
-                    <input id={`section-${name}`} name={name} type="number" inputmode="numeric" min="1" max={max} required value={initial[name]} />
-                    <button type="button" data-quantity={name} data-step="1" aria-label={`${copy.increase}: ${label}`}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" /></svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-            <div class="ticket-total">
-              <span>{site.calculator.result}</span>
-              <output name="total"><b data-total-value>{formatGel(total, locale)}</b> <small>GEL</small></output>
-              <p class="ticket-breakdown"><span>{copy.storage}: <b data-storage-cost>{gel(initialStorage)}</b></span><span>{copy.handling}: <b data-handling-cost>{gel(total - initialStorage)}</b></span></p>
-            </div>
-            <div class="ticket-next">
-              <button type="submit" class="ticket-button">{copy.exactQuote}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></button>
-            </div>
-          </div>
-          <details class="ticket-extra">
-            <summary>{copy.handling}</summary>
-            <div class="ticket-operation-fields">
-            <div class="ticket-checks">
-              <label class="ticket-check"><input name="inbound" type="checkbox" checked={initial.inbound} /><span>{site.calculator.inbound}</span></label>
-              <label class="ticket-check"><input name="outbound" type="checkbox" checked={initial.outbound} /><span>{site.calculator.outbound}</span></label>
-              <p class="ticket-unit">{gel(prices.mechanicalHandling)} · {copy.perPallet}</p>
-            </div>
-              <label class="ticket-field">
-                <span>{site.calculator.stretch}</span>
-                <input name="stretchPallets" type="number" inputmode="numeric" min="0" max={initial.pallets} value={initial.stretchPallets} />
-              </label>
-              <label class="ticket-field">
-                <span>{site.calculator.boxes}</span>
-                <input name="boxes" type="number" inputmode="numeric" min="0" max="99999" value={initial.boxes} />
-              </label>
-            </div>
-          </details>
-        </form>
-        <p class="ticket-note">{site.calculator.note}</p>
-      </div>
+      <StorageCalculator locale={locale} mode={palletMode()} />
     </section>
 
     {primary && <div class="ticket-shell"><StorageContact locale={locale} /></div>}
@@ -178,7 +114,7 @@ const lead = {
               width={oversizedImage.width} height={oversizedImage.height} loading="lazy" alt={oversizedImage.alt[locale]} />
           </figure>
           <p>{oversized.text}</p>
-          <a class="ticket-button oversized-cta" href="#oversized-lead">{oversized.cta}</a>
+          <a class="ticket-button oversized-cta" href={storagePaths("oversized-storage")[locale]}>{oversized.cta}</a>
         </div>
       </section>}
 
@@ -230,13 +166,6 @@ const lead = {
     </div>
 
     <LeadForm content={{ ...site.lead, title: copy.exactQuote }} locale={locale} quote={lead} />
-    {primary && <LeadForm content={{
-      ...site.lead,
-      title: oversized.formTitle,
-      text: oversized.formIntro,
-      product: oversized.product,
-      comment: oversized.details,
-    }} locale={locale} sectionId="oversized-lead" inquiry="oversized-storage" />}
   </main>
 
   <footer class="ticket-footer">
@@ -256,82 +185,3 @@ const lead = {
   .private-storage-links { margin: 0; padding: 0; list-style: none; }
 </style>
 
-<script>
-  import { calculateStorage, formatGel, prices } from "../lib/pricing";
-
-  const form = document.querySelector<HTMLFormElement>("[data-ticket-calculator]");
-  if (form) {
-    const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-    const output = form.querySelector<HTMLElement>("[data-total-value]");
-    const quoteField = document.querySelector<HTMLInputElement>("[data-lead-quote]");
-    const estimateField = document.querySelector<HTMLInputElement>("#lead-estimate");
-    const palletsField = document.querySelector<HTMLInputElement>("#lead-pallets");
-    const summary = document.querySelector<HTMLElement>("[data-lead-summary]");
-    const storageCost = form.querySelector<HTMLElement>("[data-storage-cost]");
-    const handlingCost = form.querySelector<HTMLElement>("[data-handling-cost]");
-    const amount = (value: number) => formatGel(value, form.dataset.locale ?? "ka");
-    const gel = (value: number) => `${amount(value)} GEL`;
-    const label = (name: string) => input(name).labels?.[0]?.textContent?.trim() ?? "";
-    const summaryLabels = { pallets: label("pallets"), months: label("months") };
-
-    const update = () => {
-      const pallets = input("pallets");
-      const stretch = input("stretchPallets");
-      stretch.max = pallets.validity.valid ? pallets.value : "999";
-      if (Array.from(form.querySelectorAll("input")).some((field) => !field.validity.valid)) {
-        if (output) output.textContent = "—";
-        if (quoteField) quoteField.value = "";
-        if (summary) summary.textContent = form.dataset.invalid ?? "";
-        if (storageCost) storageCost.textContent = "—";
-        if (handlingCost) handlingCost.textContent = "—";
-        return;
-      }
-      const quote = {
-        pallets: pallets.valueAsNumber,
-        months: input("months").valueAsNumber,
-        inbound: input("inbound").checked,
-        outbound: input("outbound").checked,
-        stretchPallets: stretch.valueAsNumber || 0,
-        boxes: input("boxes").valueAsNumber || 0,
-      };
-      const storage = quote.pallets * quote.months * prices.storagePerMonth;
-      const estimate = calculateStorage(quote);
-      if (output) output.textContent = amount(estimate);
-      if (storageCost) storageCost.textContent = gel(storage);
-      if (handlingCost) handlingCost.textContent = gel(estimate - storage);
-      if (quoteField) quoteField.value = JSON.stringify(quote);
-      if (estimateField) estimateField.value = estimate.toFixed(2);
-      if (palletsField) palletsField.value = String(quote.pallets);
-      if (summary) summary.textContent = `${summaryLabels.pallets}: ${quote.pallets} · ${summaryLabels.months}: ${quote.months} · ${gel(estimate)}`;
-    };
-
-    form.addEventListener("input", update);
-    form.querySelectorAll<HTMLButtonElement>("[data-quantity]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const field = input(button.dataset.quantity ?? "");
-        if (!field) return;
-        const min = Number(field.min);
-        const max = Number(field.max);
-        const current = field.valueAsNumber;
-        const value = Number.isFinite(current) ? Math.round(current) + Number(button.dataset.step) : min;
-        field.value = String(Math.min(max, Math.max(min, value)));
-        field.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-    });
-    form.addEventListener("invalid", (event) => {
-      const field = event.target;
-      if (field instanceof HTMLInputElement) {
-        const details = field.closest("details");
-        if (details) details.open = true;
-      }
-    }, true);
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      update();
-      window.location.hash = "lead";
-      document.getElementById("lead")?.focus({ preventScroll: true });
-    });
-    update();
-  }
-
-</script>
