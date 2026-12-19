@@ -3,6 +3,7 @@ import "@fontsource-variable/noto-sans/wght.css";
 import "@fontsource-variable/noto-sans-georgian/wght.css";
 import "@fontsource-variable/roboto-condensed/wght.css";
 import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
 import { canonicalFor, locales, type Locale } from "../lib/locales";
 import { businessPhone } from "../lib/contact";
 import { prices } from "../lib/pricing";
@@ -88,5 +89,6 @@ const structuredData = serviceName ? {
   <body>
     <a class="skip-link" href="#main">{skipLabel}</a>
     <slot />
+    <Analytics locale={locale} />
   </body>
 </html>

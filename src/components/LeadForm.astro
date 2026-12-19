@@ -195,6 +195,7 @@ const titleId = `${sectionId}-title`;
         if (!response.ok) throw new Error("Lead request failed");
         status.textContent = form.dataset.success ?? "";
         status.dataset.state = "success";
+        document.dispatchEvent(new CustomEvent("storum:lead", { detail: { service: String(data.service ?? "pallet-storage") } }));
         form.reset();
         const sourceField = form.querySelector<HTMLInputElement>("[data-source]");
         if (sourceField) sourceField.value = source || document.referrer || "direct";

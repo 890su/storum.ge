@@ -191,7 +191,7 @@
   .ticket-intro { padding: 0 0.75rem clamp(2.4rem, 3.55vw, 4.9rem) 0; }
   .ticket-intro h1 { font-size: clamp(2.05rem, 4.25vw, 4.25rem); }
   .ticket-intro h1 span { max-width: 10ch; }
-  .ticket-intro h1 em { max-width: 17ch; }
+  .ticket-intro h1 em { max-width: 17ch; font-size: 0.8em; }
   .ticket-cutaway figcaption { position: absolute; inset: auto var(--ticket-gutter) 4rem auto; padding: 0.1rem 0.5rem; color: #fdf8e9; background: #292b25; }
   .ticket-estimate { margin-top: -0.9rem; }
   .ticket-calculator-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.17fr) minmax(0, 1.21fr); gap: 0 clamp(0.6rem, 1.3vw, 1.3rem); }

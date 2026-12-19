@@ -10,43 +10,49 @@ const copy = {
     title: "კონფიდენციალურობა | Storum",
     description: "როგორ ვიყენებთ განაცხადში მითითებულ მონაცემებს.",
     heading: "კონფიდენციალურობის პირობები",
-    updated: "განახლებულია: 4 აგვისტო, 2026",
+    updated: "განახლებულია: 19 დეკემბერი, 2026",
     intro: "Storum იყენებს ფორმაში მითითებულ მონაცემებს მხოლოდ თქვენს მოთხოვნაზე პასუხისა და შენახვის პირობების გაანგარიშებისთვის.",
     items: [
       ["რას ვაგროვებთ", "სახელს, საკონტაქტო მონაცემს, კომპანიისა და ტვირთის ინფორმაციას, თუ თავად მიუთითებთ."],
       ["როგორ ვიყენებთ", "მონაცემები გადაეცემა Storum-ის პასუხისმგებელ თანამშრომელს Telegram-ის დახურულ ჩატში, რათა დაგიკავშირდეთ."],
+      ["ანალიტიკა", "თქვენი თანხმობის შემთხვევაში საიტზე იტვირთება Yandex Metrica. ის ინახავს cookie-ფაილებს და აგროვებს ანონიმურ მონაცემებს ვიზიტების, გვერდების ნახვის, დაწკაპუნებებისა და მოწყობილობის შესახებ, რათა გავაუმჯობესოთ საიტი. ფორმის შინაარსი და სესიების ჩანაწერები არ გროვდება. თანხმობის გარეშე Metrica არ იტვირთება."],
       ["რას არ ვაკეთებთ", "არ ვყიდით მონაცემებს და არ ვიყენებთ მათ მესამე მხარის რეკლამისთვის."],
       ["თქვენი მოთხოვნა", "მონაცემის წაშლის ან დაზუსტების მოთხოვნა შეგიძლიათ გამოგზავნოთ საიტის ფორმით."],
     ],
     back: "მთავარ გვერდზე დაბრუნება",
+    consent: "ანალიტიკის თანხმობის შეცვლა",
   },
   en: {
     title: "Privacy | Storum",
     description: "How Storum uses information submitted through the enquiry form.",
     heading: "Privacy notice",
-    updated: "Updated: 4 August 2026",
+    updated: "Updated: 19 December 2026",
     intro: "Storum uses the information submitted through the form only to answer your request and calculate suitable storage terms.",
     items: [
       ["What we collect", "Your name, contact details and any company or cargo information that you choose to provide."],
       ["How we use it", "The request is sent to the responsible Storum team member through a private Telegram chat so they can contact you."],
+      ["Analytics", "If you agree, the site loads Yandex Metrica. It sets cookies and collects pseudonymous data about visits, page views, clicks and your device so we can improve the site. It does not record form contents or session replays. Without your consent Metrica is not loaded."],
       ["What we do not do", "We do not sell your information or use it for third-party advertising."],
       ["Your request", "You can request correction or deletion of submitted information through the website form."],
     ],
     back: "Return to the main page",
+    consent: "Change analytics consent",
   },
   ru: {
     title: "Конфиденциальность | Storum",
     description: "Как Storum использует информацию из формы заявки.",
     heading: "Условия конфиденциальности",
-    updated: "Обновлено: 4 августа 2026 г.",
+    updated: "Обновлено: 19 декабря 2026 г.",
     intro: "Storum использует информацию из формы только для ответа на запрос и расчета подходящих условий хранения.",
     items: [
       ["Что мы собираем", "Имя, контакт и сведения о компании или грузе, которые вы решили сообщить."],
       ["Как используем", "Заявка передается ответственному сотруднику Storum через закрытый Telegram-чат, чтобы связаться с вами."],
+      ["Аналитика", "С вашего согласия на сайте загружается Яндекс Метрика. Она сохраняет cookie и собирает обезличенные данные о визитах, просмотрах страниц, кликах и устройстве, чтобы мы могли улучшать сайт. Содержимое форм и записи сессий не собираются. Без согласия Метрика не загружается."],
       ["Чего мы не делаем", "Мы не продаем информацию и не используем ее для сторонней рекламы."],
       ["Ваш запрос", "Запросить исправление или удаление отправленной информации можно через форму сайта."],
     ],
     back: "Вернуться на главную",
+    consent: "Изменить согласие на аналитику",
   },
 }[locale];
 ---
@@ -63,7 +69,10 @@ const copy = {
           <section><h2>{title}</h2><p>{text}</p></section>
         ))}
       </div>
-      <a class="button button-primary" href={localePaths[locale]}>{copy.back}</a>
+      <div class="legal-actions">
+        <a class="button button-primary" href={localePaths[locale]}>{copy.back}</a>
+        <button class="button" type="button" data-consent-reset>{copy.consent}</button>
+      </div>
     </div>
   </main>
 </BaseLayout>
@@ -78,5 +87,7 @@ const copy = {
   .legal-list section { display: grid; grid-template-columns: 0.45fr 1fr; gap: 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .legal-list h2 { margin: 0; font-size: 1.35rem; }
   .legal-list p { color: var(--muted); }
+  .legal-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .legal-actions button { border: 1px solid var(--ink); background: transparent; cursor: pointer; }
   @media (max-width: 640px) { .legal-list section { grid-template-columns: 1fr; gap: 0.5rem; } }
 </style>

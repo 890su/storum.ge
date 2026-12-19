@@ -1,0 +1,130 @@
+---
+import { localePaths, type Locale } from "../lib/locales";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = {
+  ka: {
+    text: "ვიყენებთ Yandex Metrica-ს, რათა გავიგოთ, როგორ სარგებლობენ ვიზიტორები საიტით. cookie-ფაილები მხოლოდ თქვენი თანხმობით ინახება.",
+    accept: "თანხმობა", decline: "უარი", details: "დეტალები", label: "ანალიტიკური cookie-ფაილები",
+  },
+  en: {
+    text: "We use Yandex Metrica to understand how visitors use the site. It sets cookies only if you agree.",
+    accept: "Accept", decline: "Decline", details: "Details", label: "Analytics cookies",
+  },
+  ru: {
+    text: "Мы используем Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом. Она сохраняет cookie только с вашего согласия.",
+    accept: "Принять", decline: "Отклонить", details: "Подробнее", label: "Аналитические cookie",
+  },
+}[locale];
+const privacyPath = `${localePaths[locale]}privacy/`;
+---
+
+<section class="consent-bar" data-consent-bar aria-label={copy.label} hidden>
+  <p>{copy.text} <a href={privacyPath}>{copy.details}</a></p>
+  <div class="consent-actions">
+    <button type="button" data-consent="denied">{copy.decline}</button>
+    <button type="button" data-consent="granted" class="consent-accept">{copy.accept}</button>
+  </div>
+</section>
+
+<style>
+  .consent-bar {
+    position: fixed;
+    inset: auto 0.75rem 0.75rem;
+    z-index: 200;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 0.9rem 1rem;
+    border: 1px solid #aaa89b;
+    border-top: 2px solid #9a6b12;
+    color: #24271f;
+    background: #f5f3eb;
+    box-shadow: 0 10px 24px #292b2533;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .consent-bar[hidden] { display: none; }
+  .consent-bar p { margin: 0; }
+  .consent-bar a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .consent-actions button {
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 1px solid #24271f;
+    color: #24271f;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+  }
+  .consent-actions .consent-accept { border-color: #9a6b12; background: #d8a848; }
+  .consent-actions button:focus-visible, .consent-bar a:focus-visible { outline: 2px solid #24271f; outline-offset: 2px; }
+  @media (min-width: 40rem) {
+    .consent-bar { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>
+
+<script>
+  import { consentKey, metrikaId } from "../lib/analytics";
+
+  type Ym = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
+  const win = window as Window & { ym?: Ym };
+  const bar = document.querySelector<HTMLElement>("[data-consent-bar]");
+
+  const readConsent = () => {
+    try { return localStorage.getItem(consentKey); } catch { return null; }
+  };
+  const saveConsent = (value: string) => {
+    try { localStorage.setItem(consentKey, value); } catch { /* storage blocked: ask again next visit */ }
+  };
+
+  const loadMetrika = () => {
+    if (win.ym) return;
+    const ym: Ym = (...args: unknown[]) => { (ym.a ||= []).push(args); };
+    ym.l = Date.now();
+    win.ym = ym;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://mc.yandex.ru/metrika/tag.js?id=${metrikaId}`;
+    document.head.append(script);
+    ym(metrikaId, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  };
+
+  const goal = (name: string, params?: Record<string, string>) => {
+    if (readConsent() === "granted") win.ym?.(metrikaId, "reachGoal", name, params);
+  };
+
+  if (readConsent() === "granted") loadMetrika();
+  else if (!readConsent() && bar) bar.hidden = false;
+
+  bar?.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.consent ?? "denied";
+      saveConsent(value);
+      bar.hidden = true;
+      if (value === "granted") loadMetrika();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-consent-reset]").forEach((button) => {
+    button.addEventListener("click", () => {
+      try { localStorage.removeItem(consentKey); } catch { /* ignore */ }
+      if (bar) { bar.hidden = false; bar.querySelector("button")?.focus(); }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    const href = link?.getAttribute("href") ?? "";
+    if (href.startsWith("tel:")) goal("phone_click");
+    else if (href.includes("wa.me/")) goal("whatsapp_click");
+    else if (href.includes("t.me/")) goal("telegram_click");
+  });
+  document.querySelector("[data-ticket-calculator]")?.addEventListener("submit", () => goal("calculator_quote"));
+  document.addEventListener("storum:lead", (event) => {
+    goal("lead_sent", { service: (event as CustomEvent<{ service: string }>).detail?.service ?? "" });
+  });
+</script>
