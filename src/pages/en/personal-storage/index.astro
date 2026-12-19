@@ -1,4 +1,6 @@
 ---
-import PersonalStorage from "../../../components/PersonalStorage.astro";
+import StorageLanding from "../../../components/StorageLanding.astro";
+import { personalStorage } from "../../../content/storage";
+import { personalStoragePaths } from "../../../lib/locales";
 ---
-<PersonalStorage locale="en" />
+<StorageLanding locale="en" copy={personalStorage.en} paths={personalStoragePaths} inquiry="personal-storage" />

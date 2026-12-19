@@ -42,4 +42,46 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/personal-storage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/personal-storage/"/>
   </url>
+  <url>
+    <loc>https://storum.ge/regular-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/regular-inventory-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/regular-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/regular-inventory-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/regular-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/regular-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/regular-inventory-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/temporary-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/temporary-inventory-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/temporary-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/temporary-inventory-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/temporary-inventory-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/temporary-inventory-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/temporary-inventory-storage/"/>
+  </url>
 </urlset>

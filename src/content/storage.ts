@@ -1,6 +1,6 @@
 import type { Locale } from "../lib/locales";
 
-type PersonalStorageCopy = {
+export type StorageLandingCopy = {
   title: string;
   description: string;
   heading: string;
@@ -14,7 +14,7 @@ type PersonalStorageCopy = {
   details: string;
 };
 
-export const personalStorage: Record<Locale, PersonalStorageCopy> = {
+export const personalStorage: Record<Locale, StorageLandingCopy> = {
   ka: {
     title: "პირადი ნივთების შენახვა ბათუმში | Storum",
     description: "შეინახეთ შეფუთული პირადი ნივთები ბათუმში, რემონტის ან საცხოვრებლის შეცვლის პერიოდში. მოგვწერეთ ნივთების ზომები და სასურველი ვადა ფასის გასაგებად.",

@@ -3,11 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "./LeadForm.astro";
 import StorageContact from "./StorageContact.astro";
 import { content } from "../content/site";
+import { inventory } from "../content/inventory";
 import { oversizedStorage, personalStorage } from "../content/storage";
 import { ticketCopy, ticketPaths } from "../content/ticket";
 import { localePaths, locales, personalStoragePaths, type Locale } from "../lib/locales";
 import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
 import { businessPhone } from "../lib/contact";
+import { inventoryPaths, inventoryServices } from "../lib/storage-services";
 import "@fontsource-variable/roboto-condensed/wght-italic.css";
 import "../styles/ticket.css";
 
@@ -15,6 +17,11 @@ interface Props { locale: Locale; primary?: boolean }
 const { locale, primary = false } = Astro.props;
 const pagePaths = primary ? localePaths : ticketPaths;
 const site = content[locale];
+const inventoryHeading = {
+  ka: "საქონლის შენახვის ვარიანტები",
+  en: "Inventory storage options",
+  ru: "Варианты хранения товарного запаса",
+}[locale];
 const oversized = oversizedStorage[locale];
 const copy = ticketCopy[locale];
 const initial = defaultCalculation;
@@ -203,6 +210,19 @@ const lead = {
         </ul>
       </section>
 
+      {primary && <section class="ticket-shell ticket-section ticket-split" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">{inventoryHeading}</h2>
+        <ul class="ticket-audience inventory-links">
+          {inventoryServices.map((service) => {
+            const scenario = inventory[service][locale];
+            return <li>
+              <h3><a href={inventoryPaths(service)[locale]}>{scenario.linkTitle}</a></h3>
+              <p>{scenario.linkText}</p>
+            </li>;
+          })}
+        </ul>
+      </section>}
+
       <section class="ticket-process" id="process" aria-labelledby="ticket-process-title">
         <div class="ticket-shell ticket-section">
           <h2 id="ticket-process-title">{site.process.title}</h2>
@@ -248,6 +268,7 @@ const lead = {
 
 <style>
   .oversized-cta { width: fit-content; margin-top: 1rem; }
+  .inventory-links a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 0.2em; }
 </style>
 
 <script>

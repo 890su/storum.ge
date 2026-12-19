@@ -1,4 +1,5 @@
 import { calculateStorage, maxEstimateMonths, type CalculationInput } from "../../src/lib/pricing";
+import { inquiryLabels, type StorageInquiry } from "../../src/lib/storage-services";
 
 interface Env {
   TELEGRAM_BOT_TOKEN?: string;
@@ -101,8 +102,8 @@ export async function onRequestPost(context: FunctionContext): Promise<Response>
   const page = clean(payload.page, 500);
   const pallets = Math.floor(Number(payload.pallets));
   const consent = payload.consent === "on" || payload.consent === true;
-  const service = payload.service === "oversized-storage" ? "Oversized cargo storage"
-    : payload.service === "personal-storage" ? "Personal belongings storage" : "";
+  const service = typeof payload.service === "string" && Object.hasOwn(inquiryLabels, payload.service)
+    ? inquiryLabels[payload.service as StorageInquiry] : "";
 
   if (!name || !contact || !product || !consent) return json({ ok: false }, 400);
   if (service ? !comment || payload.quote !== undefined : !Number.isFinite(pallets) || pallets < 1 || pallets > 999) {

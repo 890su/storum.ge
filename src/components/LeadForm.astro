@@ -3,12 +3,13 @@ import type { SiteContent } from "../content/site";
 import type { Locale } from "../lib/locales";
 import { businessPhone } from "../lib/contact";
 import { calculateStorage, defaultCalculation } from "../lib/pricing";
+import type { StorageInquiry } from "../lib/storage-services";
 
 interface Props {
   content: SiteContent["lead"];
   locale: Locale;
   sectionId?: string;
-  inquiry?: "oversized-storage" | "personal-storage";
+  inquiry?: StorageInquiry;
   quote?: {
     estimate: number;
     pallets: number;
