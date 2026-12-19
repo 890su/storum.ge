@@ -5,15 +5,15 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = {
   ka: {
-    text: "ვიყენებთ Yandex Metrica-ს, რათა გავიგოთ, როგორ სარგებლობენ ვიზიტორები საიტით. cookie-ფაილები მხოლოდ თქვენი თანხმობით ინახება.",
+    text: "ვიყენებთ Yandex Metrica-სა და Google Analytics-ს, რათა გავიგოთ, როგორ სარგებლობენ ვიზიტორები საიტით. cookie-ფაილები მხოლოდ თქვენი თანხმობით ინახება.",
     accept: "თანხმობა", decline: "უარი", details: "დეტალები", label: "ანალიტიკური cookie-ფაილები",
   },
   en: {
-    text: "We use Yandex Metrica to understand how visitors use the site. It sets cookies only if you agree.",
+    text: "We use Yandex Metrica and Google Analytics to understand how visitors use the site. They set cookies only if you agree.",
     accept: "Accept", decline: "Decline", details: "Details", label: "Analytics cookies",
   },
   ru: {
-    text: "Мы используем Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом. Она сохраняет cookie только с вашего согласия.",
+    text: "Мы используем Яндекс Метрику и Google Analytics, чтобы понимать, как посетители пользуются сайтом. Они сохраняют cookie только с вашего согласия.",
     accept: "Принять", decline: "Отклонить", details: "Подробнее", label: "Аналитические cookie",
   },
 }[locale];
@@ -68,10 +68,10 @@ const privacyPath = `${localePaths[locale]}privacy/`;
 </style>
 
 <script>
-  import { consentKey, metrikaId } from "../lib/analytics";
+  import { consentKey, gaId, metrikaId } from "../lib/analytics";
 
   type Ym = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
-  const win = window as Window & { ym?: Ym };
+  const win = window as Window & { ym?: Ym; dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
   const bar = document.querySelector<HTMLElement>("[data-consent-bar]");
 
   const readConsent = () => {
@@ -93,11 +93,28 @@ const privacyPath = `${localePaths[locale]}privacy/`;
     ym(metrikaId, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
   };
 
-  const goal = (name: string, params?: Record<string, string>) => {
-    if (readConsent() === "granted") win.ym?.(metrikaId, "reachGoal", name, params);
+  const loadGa = () => {
+    if (!gaId || win.gtag) return;
+    win.dataLayer ||= [];
+    win.gtag = function gtag() { win.dataLayer!.push(arguments); };
+    win.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    win.gtag("js", new Date());
+    win.gtag("config", gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.append(script);
   };
 
-  if (readConsent() === "granted") loadMetrika();
+  const loadAnalytics = () => { loadMetrika(); loadGa(); };
+
+  const goal = (name: string, params?: Record<string, string>) => {
+    if (readConsent() !== "granted") return;
+    win.ym?.(metrikaId, "reachGoal", name, params);
+    win.gtag?.("event", name, params ?? {});
+  };
+
+  if (readConsent() === "granted") loadAnalytics();
   else if (!readConsent() && bar) bar.hidden = false;
 
   bar?.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) => {
@@ -105,7 +122,7 @@ const privacyPath = `${localePaths[locale]}privacy/`;
       const value = button.dataset.consent ?? "denied";
       saveConsent(value);
       bar.hidden = true;
-      if (value === "granted") loadMetrika();
+      if (value === "granted") loadAnalytics();
     });
   });
 
