@@ -7,6 +7,7 @@ import { content } from "../content/site";
 import { inventory } from "../content/inventory";
 import { seasonalStorage } from "../content/seasonal";
 import { oversizedStorage, personalStorage } from "../content/storage";
+import { storageImages } from "../content/storage-images";
 import { ticketCopy, ticketPaths } from "../content/ticket";
 import { localePaths, personalStoragePaths, type Locale } from "../lib/locales";
 import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
@@ -25,6 +26,7 @@ const inventoryHeading = {
   ru: "Варианты хранения товарного запаса",
 }[locale];
 const oversized = oversizedStorage[locale];
+const oversizedImage = storageImages["oversized-storage"];
 const copy = ticketCopy[locale];
 const initial = defaultCalculation;
 const total = calculateStorage(initial);
@@ -171,6 +173,10 @@ const lead = {
       {primary && <section class="ticket-shell ticket-section ticket-split" id="oversized-storage" aria-labelledby="oversized-storage-title">
         <h2 id="oversized-storage-title">{oversized.heading}</h2>
         <div>
+          <figure class="oversized-figure">
+            <img src={oversizedImage.src} srcset={oversizedImage.srcset} sizes="(min-width: 50rem) 55vw, 100vw"
+              width={oversizedImage.width} height={oversizedImage.height} loading="lazy" alt={oversizedImage.alt[locale]} />
+          </figure>
           <p>{oversized.text}</p>
           <a class="ticket-button oversized-cta" href="#oversized-lead">{oversized.cta}</a>
         </div>
@@ -244,6 +250,8 @@ const lead = {
 
 <style>
   .oversized-cta { width: fit-content; margin-top: 1rem; }
+  .oversized-figure { margin: 0 0 1.2rem; }
+  .oversized-figure img { display: block; width: 100%; height: auto; }
   .inventory-links a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 0.2em; }
   .private-storage-links { margin: 0; padding: 0; list-style: none; }
 </style>
