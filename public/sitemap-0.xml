@@ -84,4 +84,46 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/temporary-inventory-storage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/temporary-inventory-storage/"/>
   </url>
+  <url>
+    <loc>https://storum.ge/tire-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/tire-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/tire-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/tire-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/tire-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/tire-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/tire-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/motorcycle-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/motorcycle-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/en/motorcycle-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/motorcycle-storage/"/>
+  </url>
+  <url>
+    <loc>https://storum.ge/ru/motorcycle-storage/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://storum.ge/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://storum.ge/en/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://storum.ge/ru/motorcycle-storage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://storum.ge/motorcycle-storage/"/>
+  </url>
 </urlset>

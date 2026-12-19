@@ -1,0 +1,16 @@
+---
+import StorageLanding from "../../../components/StorageLanding.astro";
+import { segmentStorage, segmentServices, type SegmentService } from "../../../content/segment-storage";
+import { storagePaths } from "../../../lib/storage-services";
+
+export function getStaticPaths() {
+  return segmentServices.map((service) => ({
+    params: { storage: service },
+    props: { service },
+  }));
+}
+
+interface Props { service: SegmentService }
+const { service } = Astro.props;
+---
+<StorageLanding locale="ru" copy={segmentStorage[service].ru} paths={storagePaths(service)} inquiry={service} />

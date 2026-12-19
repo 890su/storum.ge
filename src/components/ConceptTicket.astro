@@ -4,12 +4,13 @@ import LeadForm from "./LeadForm.astro";
 import StorageContact from "./StorageContact.astro";
 import { content } from "../content/site";
 import { inventory } from "../content/inventory";
+import { seasonalStorage } from "../content/seasonal";
 import { oversizedStorage, personalStorage } from "../content/storage";
 import { ticketCopy, ticketPaths } from "../content/ticket";
 import { localePaths, locales, personalStoragePaths, type Locale } from "../lib/locales";
 import { calculateStorage, defaultCalculation, formatGel, maxEstimateMonths, palletDimensionsCm, prices } from "../lib/pricing";
 import { businessPhone } from "../lib/contact";
-import { inventoryPaths, inventoryServices } from "../lib/storage-services";
+import { inventoryServices, seasonalServices, storagePaths } from "../lib/storage-services";
 import "@fontsource-variable/roboto-condensed/wght-italic.css";
 import "../styles/ticket.css";
 
@@ -216,7 +217,7 @@ const lead = {
           {inventoryServices.map((service) => {
             const scenario = inventory[service][locale];
             return <li>
-              <h3><a href={inventoryPaths(service)[locale]}>{scenario.linkTitle}</a></h3>
+              <h3><a href={storagePaths(service)[locale]}>{scenario.linkTitle}</a></h3>
               <p>{scenario.linkText}</p>
             </li>;
           })}
@@ -241,9 +242,12 @@ const lead = {
 
       <aside class="ticket-shell ticket-private">
         <div><h2>{site.privateClients.label}</h2><p>{site.privateClients.text}</p></div>
-        <a href={primary ? personalStoragePaths[locale] : "#lead"}>
-          {primary ? personalStorage[locale].heading : site.privateClients.cta}
-        </a>
+        {primary ? <ul class="private-storage-links">
+          <li><a href={personalStoragePaths[locale]}>{personalStorage[locale].heading}</a></li>
+          {seasonalServices.map((service) => (
+            <li><a href={storagePaths(service)[locale]}>{seasonalStorage[service][locale].heading}</a></li>
+          ))}
+        </ul> : <a href="#lead">{site.privateClients.cta}</a>}
       </aside>
     </div>
 
@@ -269,6 +273,7 @@ const lead = {
 <style>
   .oversized-cta { width: fit-content; margin-top: 1rem; }
   .inventory-links a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 0.2em; }
+  .private-storage-links { margin: 0; padding: 0; list-style: none; }
 </style>
 
 <script>
